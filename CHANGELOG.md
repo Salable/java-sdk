@@ -1,3 +1,10 @@
+# [1.0.0-beta.3](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-11-20)
+
+
+### Bug Fixes
+
+* publish the SDK under the app.salable namespace ([3b6d6ef](https://github.com/Salable/java-sdk/commit/3b6d6ef25fcad528133f19412b2980ac5404ff62))
+
 # [1.0.0-beta.2](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2026-11-20)
 
 
