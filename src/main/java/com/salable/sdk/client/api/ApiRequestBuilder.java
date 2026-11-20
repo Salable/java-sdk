@@ -12,6 +12,7 @@ import com.salable.sdk.client.api.destinations.DestinationsRequestBuilder;
 import com.salable.sdk.client.api.entitlements.EntitlementsRequestBuilder;
 import com.salable.sdk.client.api.eventattempts.EventAttemptsRequestBuilder;
 import com.salable.sdk.client.api.events.EventsRequestBuilder;
+import com.salable.sdk.client.api.eventtypes.EventTypesRequestBuilder;
 import com.salable.sdk.client.api.grantees.GranteesRequestBuilder;
 import com.salable.sdk.client.api.groups.GroupsRequestBuilder;
 import com.salable.sdk.client.api.lineitems.LineItemsRequestBuilder;
@@ -22,6 +23,7 @@ import com.salable.sdk.client.api.paymentintegrations.PaymentIntegrationsRequest
 import com.salable.sdk.client.api.plans.PlansRequestBuilder;
 import com.salable.sdk.client.api.prices.PricesRequestBuilder;
 import com.salable.sdk.client.api.products.ProductsRequestBuilder;
+import com.salable.sdk.client.api.receiptitems.ReceiptItemsRequestBuilder;
 import com.salable.sdk.client.api.receipts.ReceiptsRequestBuilder;
 import com.salable.sdk.client.api.signingkeys.SigningKeysRequestBuilder;
 import com.salable.sdk.client.api.stripe.StripeRequestBuilder;
@@ -122,6 +124,14 @@ public class ApiRequestBuilder extends BaseRequestBuilder {
         return new EventsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
+     * The eventTypes property
+     * @return a {@link EventTypesRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public EventTypesRequestBuilder eventTypes() {
+        return new EventTypesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
      * The grantees property
      * @return a {@link GranteesRequestBuilder}
      */
@@ -200,6 +210,14 @@ public class ApiRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ProductsRequestBuilder products() {
         return new ProductsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The receiptItems property
+     * @return a {@link ReceiptItemsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ReceiptItemsRequestBuilder receiptItems() {
+        return new ReceiptItemsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The receipts property

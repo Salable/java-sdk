@@ -50,7 +50,7 @@ public class DataSubscriptionPlansDataPlan implements AdditionalDataHolder, Pars
     /**
      * The tierTag property
      */
-    private DataPlanTierTag tierTag;
+    private SubscriptionPlansDataPlanTierTag tierTag;
     /**
      * The tierTagId property
      */
@@ -118,7 +118,7 @@ public class DataSubscriptionPlansDataPlan implements AdditionalDataHolder, Pars
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("organisation", (n) -> { this.setOrganisation(n.getStringValue()); });
         deserializerMap.put("productId", (n) -> { this.setProductId(n.getStringValue()); });
-        deserializerMap.put("tierTag", (n) -> { this.setTierTag(n.getObjectValue(DataPlanTierTag::createFromDiscriminatorValue)); });
+        deserializerMap.put("tierTag", (n) -> { this.setTierTag(n.getObjectValue(SubscriptionPlansDataPlanTierTag::createFromDiscriminatorValue)); });
         deserializerMap.put("tierTagId", (n) -> { this.setTierTagId(n.getObjectValue(DataSubscriptionPlansDataPlanTierTagId::createFromDiscriminatorValue)); });
         deserializerMap.put("trialPeriodDays", (n) -> { this.setTrialPeriodDays(n.getObjectValue(DataSubscriptionPlansDataPlanTrialPeriodDays::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
@@ -174,10 +174,10 @@ public class DataSubscriptionPlansDataPlan implements AdditionalDataHolder, Pars
     }
     /**
      * Gets the tierTag property value. The tierTag property
-     * @return a {@link DataPlanTierTag}
+     * @return a {@link SubscriptionPlansDataPlanTierTag}
      */
     @jakarta.annotation.Nullable
-    public DataPlanTierTag getTierTag() {
+    public SubscriptionPlansDataPlanTierTag getTierTag() {
         return this.tierTag;
     }
     /**
@@ -291,7 +291,7 @@ public class DataSubscriptionPlansDataPlan implements AdditionalDataHolder, Pars
      * Sets the tierTag property value. The tierTag property
      * @param value Value to set for the tierTag property.
      */
-    public void setTierTag(@jakarta.annotation.Nullable final DataPlanTierTag value) {
+    public void setTierTag(@jakarta.annotation.Nullable final SubscriptionPlansDataPlanTierTag value) {
         this.tierTag = value;
     }
     /**

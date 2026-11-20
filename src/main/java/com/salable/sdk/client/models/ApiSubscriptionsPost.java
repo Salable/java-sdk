@@ -10,11 +10,11 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ApiSubscriptionsPost implements Parsable {
     /**
-     * When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing.
+     * When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing. Required and must be `true` when `expiryDate` is provided without an `interval`.
      */
     private Boolean cancelAtPeriodEnd;
     /**
-     * A fixed date on which the subscription expires. Cannot be used together with `isPerpetual`.
+     * A future ISO 8601 date-time with a timezone offset or `Z`. The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd` must be `true`. Cannot be used together with `isPerpetual`.
      */
     private OffsetDateTime expiryDate;
     /**
@@ -52,7 +52,7 @@ public class ApiSubscriptionsPost implements Parsable {
         return new ApiSubscriptionsPost();
     }
     /**
-     * Gets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing.
+     * Gets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing. Required and must be `true` when `expiryDate` is provided without an `interval`.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -60,7 +60,7 @@ public class ApiSubscriptionsPost implements Parsable {
         return this.cancelAtPeriodEnd;
     }
     /**
-     * Gets the expiryDate property value. A fixed date on which the subscription expires. Cannot be used together with `isPerpetual`.
+     * Gets the expiryDate property value. A future ISO 8601 date-time with a timezone offset or `Z`. The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd` must be `true`. Cannot be used together with `isPerpetual`.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -148,14 +148,14 @@ public class ApiSubscriptionsPost implements Parsable {
         writer.writeCollectionOfObjectValues("plans", this.getPlans());
     }
     /**
-     * Sets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing.
+     * Sets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing. Required and must be `true` when `expiryDate` is provided without an `interval`.
      * @param value Value to set for the cancelAtPeriodEnd property.
      */
     public void setCancelAtPeriodEnd(@jakarta.annotation.Nullable final Boolean value) {
         this.cancelAtPeriodEnd = value;
     }
     /**
-     * Sets the expiryDate property value. A fixed date on which the subscription expires. Cannot be used together with `isPerpetual`.
+     * Sets the expiryDate property value. A future ISO 8601 date-time with a timezone offset or `Z`. The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd` must be `true`. Cannot be used together with `isPerpetual`.
      * @param value Value to set for the expiryDate property.
      */
     public void setExpiryDate(@jakarta.annotation.Nullable final OffsetDateTime value) {

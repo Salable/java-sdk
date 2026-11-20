@@ -122,6 +122,9 @@ public class UsageRecordsRequestBuilder extends BaseRequestBuilder {
         public Integer limit;
         @jakarta.annotation.Nullable
         public String meterSlug;
+        /**
+         * Owner ID or value to filter usage records by.
+         */
         @jakarta.annotation.Nullable
         public String owner;
         @jakarta.annotation.Nullable

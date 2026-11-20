@@ -9,11 +9,11 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class CreateGranteeRequestSchema implements Parsable {
     /**
-     * The granteeId property
+     * The ID of the entity receiving access in your system, like a user ID or workspace ID.
      */
     private String granteeId;
     /**
-     * The name property
+     * A readable name to identify the grantee.
      */
     private String name;
     /**
@@ -38,7 +38,7 @@ public class CreateGranteeRequestSchema implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the granteeId property value. The granteeId property
+     * Gets the granteeId property value. The ID of the entity receiving access in your system, like a user ID or workspace ID.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -46,7 +46,7 @@ public class CreateGranteeRequestSchema implements Parsable {
         return this.granteeId;
     }
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. A readable name to identify the grantee.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -63,14 +63,14 @@ public class CreateGranteeRequestSchema implements Parsable {
         writer.writeStringValue("name", this.getName());
     }
     /**
-     * Sets the granteeId property value. The granteeId property
+     * Sets the granteeId property value. The ID of the entity receiving access in your system, like a user ID or workspace ID.
      * @param value Value to set for the granteeId property.
      */
     public void setGranteeId(@jakarta.annotation.Nullable final String value) {
         this.granteeId = value;
     }
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. A readable name to identify the grantee.
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {

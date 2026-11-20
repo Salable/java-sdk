@@ -7,24 +7,24 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public class Grantees implements Parsable {
+public class CreateOwnerRequestSchema implements Parsable {
     /**
-     * The granteeId property
-     */
-    private String granteeId;
-    /**
-     * Name of the grantee. If the grantee already exists, this value will update the grantee&apos;s name.
+     * The name property
      */
     private String name;
     /**
+     * The unique value used to identify the owner.
+     */
+    private String value;
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
-     * @return a {@link Grantees}
+     * @return a {@link CreateOwnerRequestSchema}
      */
     @jakarta.annotation.Nonnull
-    public static Grantees createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+    public static CreateOwnerRequestSchema createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
-        return new Grantees();
+        return new CreateOwnerRequestSchema();
     }
     /**
      * The deserialization information for the current model
@@ -33,20 +33,12 @@ public class Grantees implements Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
-        deserializerMap.put("granteeId", (n) -> { this.setGranteeId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
+        deserializerMap.put("value", (n) -> { this.setValue(n.getStringValue()); });
         return deserializerMap;
     }
     /**
-     * Gets the granteeId property value. The granteeId property
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getGranteeId() {
-        return this.granteeId;
-    }
-    /**
-     * Gets the name property value. Name of the grantee. If the grantee already exists, this value will update the grantee&apos;s name.
+     * Gets the name property value. The name property
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -54,26 +46,34 @@ public class Grantees implements Parsable {
         return this.name;
     }
     /**
+     * Gets the value property value. The unique value used to identify the owner.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getValue() {
+        return this.value;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeStringValue("granteeId", this.getGranteeId());
         writer.writeStringValue("name", this.getName());
+        writer.writeStringValue("value", this.getValue());
     }
     /**
-     * Sets the granteeId property value. The granteeId property
-     * @param value Value to set for the granteeId property.
-     */
-    public void setGranteeId(@jakarta.annotation.Nullable final String value) {
-        this.granteeId = value;
-    }
-    /**
-     * Sets the name property value. Name of the grantee. If the grantee already exists, this value will update the grantee&apos;s name.
+     * Sets the name property value. The name property
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.name = value;
+    }
+    /**
+     * Sets the value property value. The unique value used to identify the owner.
+     * @param value Value to set for the value property.
+     */
+    public void setValue(@jakarta.annotation.Nullable final String value) {
+        this.value = value;
     }
 }

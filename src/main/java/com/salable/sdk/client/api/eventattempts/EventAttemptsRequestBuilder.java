@@ -26,7 +26,7 @@ public class EventAttemptsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public EventAttemptsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/event-attempts{?after*,before*,destinationId*,limit*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/event-attempts{?after*,before*,destination*,destinationId*,limit*}", pathParameters);
     }
     /**
      * Instantiates a new {@link EventAttemptsRequestBuilder} and sets the default values.
@@ -34,7 +34,7 @@ public class EventAttemptsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public EventAttemptsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/event-attempts{?after*,before*,destinationId*,limit*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/event-attempts{?after*,before*,destination*,destinationId*,limit*}", rawUrl);
     }
     /**
      * List Event Attempts
@@ -115,6 +115,17 @@ public class EventAttemptsRequestBuilder extends BaseRequestBuilder {
         public String after;
         @jakarta.annotation.Nullable
         public String before;
+        /**
+         * Filter by destination ID.
+         */
+        @jakarta.annotation.Nullable
+        public String destination;
+        /**
+         * Deprecated: use `destination` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
         @jakarta.annotation.Nullable
         public String destinationId;
         /**
@@ -131,6 +142,7 @@ public class EventAttemptsRequestBuilder extends BaseRequestBuilder {
             final Map<String, Object> allQueryParams = new HashMap();
             allQueryParams.put("after", after);
             allQueryParams.put("before", before);
+            allQueryParams.put("destination", destination);
             allQueryParams.put("destinationId", destinationId);
             allQueryParams.put("limit", limit);
             return allQueryParams;

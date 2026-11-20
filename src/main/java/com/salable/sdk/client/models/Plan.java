@@ -54,6 +54,10 @@ public class Plan implements AdditionalDataHolder, Parsable {
      */
     private String productId;
     /**
+     * The tierTag property
+     */
+    private PlanTierTag tierTag;
+    /**
      * The tierTagId property
      */
     private String tierTagId;
@@ -111,7 +115,7 @@ public class Plan implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(13);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -122,6 +126,7 @@ public class Plan implements AdditionalDataHolder, Parsable {
         deserializerMap.put("organisation", (n) -> { this.setOrganisation(n.getStringValue()); });
         deserializerMap.put("product", (n) -> { this.setProduct(n.getObjectValue(ProductObject::createFromDiscriminatorValue)); });
         deserializerMap.put("productId", (n) -> { this.setProductId(n.getStringValue()); });
+        deserializerMap.put("tierTag", (n) -> { this.setTierTag(n.getObjectValue(PlanTierTag::createFromDiscriminatorValue)); });
         deserializerMap.put("tierTagId", (n) -> { this.setTierTagId(n.getStringValue()); });
         deserializerMap.put("trialPeriodDays", (n) -> { this.setTrialPeriodDays(n.getIntegerValue()); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
@@ -192,6 +197,14 @@ public class Plan implements AdditionalDataHolder, Parsable {
         return this.productId;
     }
     /**
+     * Gets the tierTag property value. The tierTag property
+     * @return a {@link PlanTierTag}
+     */
+    @jakarta.annotation.Nullable
+    public PlanTierTag getTierTag() {
+        return this.tierTag;
+    }
+    /**
      * Gets the tierTagId property value. The tierTagId property
      * @return a {@link String}
      */
@@ -231,6 +244,7 @@ public class Plan implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("organisation", this.getOrganisation());
         writer.writeObjectValue("product", this.getProduct());
         writer.writeStringValue("productId", this.getProductId());
+        writer.writeObjectValue("tierTag", this.getTierTag());
         writer.writeStringValue("tierTagId", this.getTierTagId());
         writer.writeIntegerValue("trialPeriodDays", this.getTrialPeriodDays());
         writer.writeStringValue("updatedAt", this.getUpdatedAt());
@@ -312,6 +326,13 @@ public class Plan implements AdditionalDataHolder, Parsable {
      */
     public void setProductId(@jakarta.annotation.Nullable final String value) {
         this.productId = value;
+    }
+    /**
+     * Sets the tierTag property value. The tierTag property
+     * @param value Value to set for the tierTag property.
+     */
+    public void setTierTag(@jakarta.annotation.Nullable final PlanTierTag value) {
+        this.tierTag = value;
     }
     /**
      * Sets the tierTagId property value. The tierTagId property

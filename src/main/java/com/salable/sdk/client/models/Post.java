@@ -1,7 +1,9 @@
 package com.salable.sdk.client.models;
 
+import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
+import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -65,7 +67,7 @@ public class Post implements Parsable {
      */
     private String owner;
     /**
-     * Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+     * Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan&apos;s product settings trial card behaviour.
      */
     private PostPaymentMethodCollection paymentMethodCollection;
     /**
@@ -179,7 +181,7 @@ public class Post implements Parsable {
         deserializerMap.put("discounts", (n) -> { this.setDiscounts(n.getCollectionOfObjectValues(PostDiscounts::createFromDiscriminatorValue)); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
         deserializerMap.put("grantee", (n) -> { this.setGrantee(n.getStringValue()); });
-        deserializerMap.put("interval", (n) -> { this.setInterval(n.getEnumValue(PostInterval::forValue)); });
+        deserializerMap.put("interval", (n) -> { this.setInterval(n.getObjectValue(PostInterval::createFromDiscriminatorValue)); });
         deserializerMap.put("intervalCount", (n) -> { this.setIntervalCount(n.getDoubleValue()); });
         deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(ApiCheckoutPostMetadata::createFromDiscriminatorValue)); });
         deserializerMap.put("owner", (n) -> { this.setOwner(n.getStringValue()); });
@@ -230,7 +232,7 @@ public class Post implements Parsable {
         return this.owner;
     }
     /**
-     * Gets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+     * Gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan&apos;s product settings trial card behaviour.
      * @return a {@link PostPaymentMethodCollection}
      */
     @jakarta.annotation.Nullable
@@ -277,7 +279,7 @@ public class Post implements Parsable {
         writer.writeCollectionOfObjectValues("discounts", this.getDiscounts());
         writer.writeStringValue("email", this.getEmail());
         writer.writeStringValue("grantee", this.getGrantee());
-        writer.writeEnumValue("interval", this.getInterval());
+        writer.writeObjectValue("interval", this.getInterval());
         writer.writeDoubleValue("intervalCount", this.getIntervalCount());
         writer.writeObjectValue("metadata", this.getMetadata());
         writer.writeStringValue("owner", this.getOwner());
@@ -385,7 +387,7 @@ public class Post implements Parsable {
         this.owner = value;
     }
     /**
-     * Sets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+     * Sets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan&apos;s product settings trial card behaviour.
      * @param value Value to set for the paymentMethodCollection property.
      */
     public void setPaymentMethodCollection(@jakarta.annotation.Nullable final PostPaymentMethodCollection value) {
@@ -411,5 +413,88 @@ public class Post implements Parsable {
      */
     public void setTrialPeriodDays(@jakarta.annotation.Nullable final Double value) {
         this.trialPeriodDays = value;
+    }
+    /**
+     * Composed type wrapper for classes {@link PostIntervalMember1}, {@link String}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class PostInterval implements ComposedTypeWrapper, Parsable {
+        /**
+         * Composed type representation for type {@link PostIntervalMember1}
+         */
+        private PostIntervalMember1 postIntervalMember1;
+        /**
+         * Composed type representation for type {@link String}
+         */
+        private String string;
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link PostInterval}
+         */
+        @jakarta.annotation.Nonnull
+        public static PostInterval createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final PostInterval result = new PostInterval();
+            if (parseNode.getStringValue() != null) {
+                result.setString(parseNode.getStringValue());
+            } else {
+                result.setPostIntervalMember1(new PostIntervalMember1());
+            }
+            return result;
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            if (this.getPostIntervalMember1() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPostIntervalMember1());
+            }
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the Post_intervalMember1 property value. Composed type representation for type {@link PostIntervalMember1}
+         * @return a {@link PostIntervalMember1}
+         */
+        @jakarta.annotation.Nullable
+        public PostIntervalMember1 getPostIntervalMember1() {
+            return this.postIntervalMember1;
+        }
+        /**
+         * Gets the string property value. Composed type representation for type {@link String}
+         * @return a {@link String}
+         */
+        @jakarta.annotation.Nullable
+        public String getString() {
+            return this.string;
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            if (this.getString() != null) {
+                writer.writeStringValue(null, this.getString());
+            } else {
+                writer.writeObjectValue(null, this.getPostIntervalMember1());
+            }
+        }
+        /**
+         * Sets the Post_intervalMember1 property value. Composed type representation for type {@link PostIntervalMember1}
+         * @param value Value to set for the Post_intervalMember1 property.
+         */
+        public void setPostIntervalMember1(@jakarta.annotation.Nullable final PostIntervalMember1 value) {
+            this.postIntervalMember1 = value;
+        }
+        /**
+         * Sets the string property value. Composed type representation for type {@link String}
+         * @param value Value to set for the string property.
+         */
+        public void setString(@jakarta.annotation.Nullable final String value) {
+            this.string = value;
+        }
     }
 }

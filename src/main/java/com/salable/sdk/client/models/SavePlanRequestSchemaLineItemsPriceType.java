@@ -7,7 +7,8 @@ import java.util.Objects;
 public enum SavePlanRequestSchemaLineItemsPriceType implements ValuedEnum {
     Flat_rate("flat_rate"),
     Per_seat("per_seat"),
-    Metered("metered");
+    Metered("metered"),
+    Token("token");
     public final String value;
     SavePlanRequestSchemaLineItemsPriceType(final String value) {
         this.value = value;
@@ -21,6 +22,7 @@ public enum SavePlanRequestSchemaLineItemsPriceType implements ValuedEnum {
             case "flat_rate": return Flat_rate;
             case "per_seat": return Per_seat;
             case "metered": return Metered;
+            case "token": return Token;
             default: return null;
         }
     }

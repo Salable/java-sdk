@@ -79,6 +79,22 @@ public class SavePlanRequestSchemaLineItems implements AdditionalDataHolder, Par
      */
     private SavePlanRequestSchemaLineItemsTiersMode tiersMode;
     /**
+     * The tokenExpiryDays property
+     */
+    private Integer tokenExpiryDays;
+    /**
+     * The tokenQuantity property
+     */
+    private Integer tokenQuantity;
+    /**
+     * The tokenResetBehaviour property
+     */
+    private SavePlanRequestSchemaLineItemsTokenResetBehaviour tokenResetBehaviour;
+    /**
+     * The tokenSlug property
+     */
+    private String tokenSlug;
+    /**
      * The unitLabel property
      */
     private String unitLabel;
@@ -139,7 +155,7 @@ public class SavePlanRequestSchemaLineItems implements AdditionalDataHolder, Par
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(21);
         deserializerMap.put("allowChangingQuantity", (n) -> { this.setAllowChangingQuantity(n.getBooleanValue()); });
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("billingScheme", (n) -> { this.setBillingScheme(n.getEnumValue(SavePlanRequestSchemaLineItemsBillingScheme::forValue)); });
@@ -156,6 +172,10 @@ public class SavePlanRequestSchemaLineItems implements AdditionalDataHolder, Par
         deserializerMap.put("priceType", (n) -> { this.setPriceType(n.getEnumValue(SavePlanRequestSchemaLineItemsPriceType::forValue)); });
         deserializerMap.put("slug", (n) -> { this.setSlug(n.getStringValue()); });
         deserializerMap.put("tiersMode", (n) -> { this.setTiersMode(n.getEnumValue(SavePlanRequestSchemaLineItemsTiersMode::forValue)); });
+        deserializerMap.put("tokenExpiryDays", (n) -> { this.setTokenExpiryDays(n.getIntegerValue()); });
+        deserializerMap.put("tokenQuantity", (n) -> { this.setTokenQuantity(n.getIntegerValue()); });
+        deserializerMap.put("tokenResetBehaviour", (n) -> { this.setTokenResetBehaviour(n.getEnumValue(SavePlanRequestSchemaLineItemsTokenResetBehaviour::forValue)); });
+        deserializerMap.put("tokenSlug", (n) -> { this.setTokenSlug(n.getStringValue()); });
         deserializerMap.put("unitLabel", (n) -> { this.setUnitLabel(n.getStringValue()); });
         return deserializerMap;
     }
@@ -264,6 +284,38 @@ public class SavePlanRequestSchemaLineItems implements AdditionalDataHolder, Par
         return this.tiersMode;
     }
     /**
+     * Gets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getTokenExpiryDays() {
+        return this.tokenExpiryDays;
+    }
+    /**
+     * Gets the tokenQuantity property value. The tokenQuantity property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getTokenQuantity() {
+        return this.tokenQuantity;
+    }
+    /**
+     * Gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @return a {@link SavePlanRequestSchemaLineItemsTokenResetBehaviour}
+     */
+    @jakarta.annotation.Nullable
+    public SavePlanRequestSchemaLineItemsTokenResetBehaviour getTokenResetBehaviour() {
+        return this.tokenResetBehaviour;
+    }
+    /**
+     * Gets the tokenSlug property value. The tokenSlug property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getTokenSlug() {
+        return this.tokenSlug;
+    }
+    /**
      * Gets the unitLabel property value. The unitLabel property
      * @return a {@link String}
      */
@@ -293,6 +345,10 @@ public class SavePlanRequestSchemaLineItems implements AdditionalDataHolder, Par
         writer.writeEnumValue("priceType", this.getPriceType());
         writer.writeStringValue("slug", this.getSlug());
         writer.writeEnumValue("tiersMode", this.getTiersMode());
+        writer.writeIntegerValue("tokenExpiryDays", this.getTokenExpiryDays());
+        writer.writeIntegerValue("tokenQuantity", this.getTokenQuantity());
+        writer.writeEnumValue("tokenResetBehaviour", this.getTokenResetBehaviour());
+        writer.writeStringValue("tokenSlug", this.getTokenSlug());
         writer.writeStringValue("unitLabel", this.getUnitLabel());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -414,6 +470,34 @@ public class SavePlanRequestSchemaLineItems implements AdditionalDataHolder, Par
      */
     public void setTiersMode(@jakarta.annotation.Nullable final SavePlanRequestSchemaLineItemsTiersMode value) {
         this.tiersMode = value;
+    }
+    /**
+     * Sets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @param value Value to set for the tokenExpiryDays property.
+     */
+    public void setTokenExpiryDays(@jakarta.annotation.Nullable final Integer value) {
+        this.tokenExpiryDays = value;
+    }
+    /**
+     * Sets the tokenQuantity property value. The tokenQuantity property
+     * @param value Value to set for the tokenQuantity property.
+     */
+    public void setTokenQuantity(@jakarta.annotation.Nullable final Integer value) {
+        this.tokenQuantity = value;
+    }
+    /**
+     * Sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @param value Value to set for the tokenResetBehaviour property.
+     */
+    public void setTokenResetBehaviour(@jakarta.annotation.Nullable final SavePlanRequestSchemaLineItemsTokenResetBehaviour value) {
+        this.tokenResetBehaviour = value;
+    }
+    /**
+     * Sets the tokenSlug property value. The tokenSlug property
+     * @param value Value to set for the tokenSlug property.
+     */
+    public void setTokenSlug(@jakarta.annotation.Nullable final String value) {
+        this.tokenSlug = value;
     }
     /**
      * Sets the unitLabel property value. The unitLabel property

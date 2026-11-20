@@ -4,21 +4,21 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public enum UpdateLineItemRequestSchemaMeteredTiersMode implements ValuedEnum {
-    Graduated("graduated"),
-    Volume("volume");
+public enum UpdateLineItemRequestSchemaTokenIntervalType implements ValuedEnum {
+    One_off("one_off"),
+    Recurring("recurring");
     public final String value;
-    UpdateLineItemRequestSchemaMeteredTiersMode(final String value) {
+    UpdateLineItemRequestSchemaTokenIntervalType(final String value) {
         this.value = value;
     }
     @jakarta.annotation.Nonnull
     public String getValue() { return this.value; }
     @jakarta.annotation.Nullable
-    public static UpdateLineItemRequestSchemaMeteredTiersMode forValue(@jakarta.annotation.Nonnull final String searchValue) {
+    public static UpdateLineItemRequestSchemaTokenIntervalType forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
-            case "graduated": return Graduated;
-            case "volume": return Volume;
+            case "one_off": return One_off;
+            case "recurring": return Recurring;
             default: return null;
         }
     }

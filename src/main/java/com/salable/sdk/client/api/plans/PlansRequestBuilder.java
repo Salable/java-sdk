@@ -50,7 +50,7 @@ public class PlansRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public PlansRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,productId,search*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,product,productId,search*}", pathParameters);
     }
     /**
      * Instantiates a new {@link PlansRequestBuilder} and sets the default values.
@@ -58,7 +58,7 @@ public class PlansRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public PlansRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,productId,search*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,product,productId,search*}", rawUrl);
     }
     /**
      * List Plans
@@ -229,6 +229,14 @@ public class PlansRequestBuilder extends BaseRequestBuilder {
          * Accepts a comma-separated list of product IDs. Returns plans belonging to any of the specified product IDs.
          */
         @jakarta.annotation.Nullable
+        public String[] product;
+        /**
+         * Deprecated: use `product` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
+        @jakarta.annotation.Nullable
         public String[] productId;
         @jakarta.annotation.Nullable
         public String search;
@@ -250,6 +258,7 @@ public class PlansRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("limit", limit);
             allQueryParams.put("search", search);
             allQueryParams.put("expand", expand);
+            allQueryParams.put("product", product);
             allQueryParams.put("productId", productId);
             return allQueryParams;
         }

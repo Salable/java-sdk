@@ -11,7 +11,7 @@ public class DataSubscriptionPlanLineItems implements Parsable {
     /**
      * The data property
      */
-    private java.util.List<ApiSubscriptionPlansIdGetDataSubscriptionPlanLin> data;
+    private java.util.List<ApiSubscriptionPlansIdGetDataSubscriptio2> data;
     /**
      * The hasMore property
      */
@@ -36,10 +36,10 @@ public class DataSubscriptionPlanLineItems implements Parsable {
     }
     /**
      * Gets the data property value. The data property
-     * @return a {@link java.util.List<ApiSubscriptionPlansIdGetDataSubscriptionPlanLin>}
+     * @return a {@link java.util.List<ApiSubscriptionPlansIdGetDataSubscriptio2>}
      */
     @jakarta.annotation.Nullable
-    public java.util.List<ApiSubscriptionPlansIdGetDataSubscriptionPlanLin> getData() {
+    public java.util.List<ApiSubscriptionPlansIdGetDataSubscriptio2> getData() {
         return this.data;
     }
     /**
@@ -49,7 +49,7 @@ public class DataSubscriptionPlanLineItems implements Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
-        deserializerMap.put("data", (n) -> { this.setData(n.getCollectionOfObjectValues(ApiSubscriptionPlansIdGetDataSubscriptionPlanLin::createFromDiscriminatorValue)); });
+        deserializerMap.put("data", (n) -> { this.setData(n.getCollectionOfObjectValues(ApiSubscriptionPlansIdGetDataSubscriptio2::createFromDiscriminatorValue)); });
         deserializerMap.put("hasMore", (n) -> { this.setHasMore(n.getBooleanValue()); });
         deserializerMap.put("path", (n) -> { this.setPath(n.getStringValue()); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
@@ -94,7 +94,7 @@ public class DataSubscriptionPlanLineItems implements Parsable {
      * Sets the data property value. The data property
      * @param value Value to set for the data property.
      */
-    public void setData(@jakarta.annotation.Nullable final java.util.List<ApiSubscriptionPlansIdGetDataSubscriptionPlanLin> value) {
+    public void setData(@jakarta.annotation.Nullable final java.util.List<ApiSubscriptionPlansIdGetDataSubscriptio2> value) {
         this.data = value;
     }
     /**

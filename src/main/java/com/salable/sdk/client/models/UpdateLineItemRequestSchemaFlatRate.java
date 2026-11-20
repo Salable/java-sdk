@@ -62,6 +62,22 @@ public class UpdateLineItemRequestSchemaFlatRate implements Parsable {
      */
     private UntypedNode tiersMode;
     /**
+     * The tokenExpiryDays property
+     */
+    private UntypedNode tokenExpiryDays;
+    /**
+     * The tokenQuantity property
+     */
+    private UntypedNode tokenQuantity;
+    /**
+     * The tokenResetBehaviour property
+     */
+    private UntypedNode tokenResetBehaviour;
+    /**
+     * The tokenSlug property
+     */
+    private UntypedNode tokenSlug;
+    /**
      * The unitLabel property
      */
     private UntypedNode unitLabel;
@@ -105,7 +121,7 @@ public class UpdateLineItemRequestSchemaFlatRate implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
         deserializerMap.put("allowChangingQuantity", (n) -> { this.setAllowChangingQuantity(n.getBooleanValue()); });
         deserializerMap.put("billingScheme", (n) -> { this.setBillingScheme(n.getEnumValue(UpdateLineItemRequestSchemaFlatRateBillingScheme::forValue)); });
         deserializerMap.put("intervalType", (n) -> { this.setIntervalType(n.getEnumValue(UpdateLineItemRequestSchemaFlatRateIntervalType::forValue)); });
@@ -119,6 +135,10 @@ public class UpdateLineItemRequestSchemaFlatRate implements Parsable {
         deserializerMap.put("priceType", (n) -> { this.setPriceType(n.getStringValue()); });
         deserializerMap.put("slug", (n) -> { this.setSlug(n.getStringValue()); });
         deserializerMap.put("tiersMode", (n) -> { this.setTiersMode(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenExpiryDays", (n) -> { this.setTokenExpiryDays(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenQuantity", (n) -> { this.setTokenQuantity(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenResetBehaviour", (n) -> { this.setTokenResetBehaviour(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenSlug", (n) -> { this.setTokenSlug(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
         deserializerMap.put("unitLabel", (n) -> { this.setUnitLabel(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
@@ -211,6 +231,38 @@ public class UpdateLineItemRequestSchemaFlatRate implements Parsable {
         return this.tiersMode;
     }
     /**
+     * Gets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenExpiryDays() {
+        return this.tokenExpiryDays;
+    }
+    /**
+     * Gets the tokenQuantity property value. The tokenQuantity property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenQuantity() {
+        return this.tokenQuantity;
+    }
+    /**
+     * Gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenResetBehaviour() {
+        return this.tokenResetBehaviour;
+    }
+    /**
+     * Gets the tokenSlug property value. The tokenSlug property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenSlug() {
+        return this.tokenSlug;
+    }
+    /**
      * Gets the unitLabel property value. The unitLabel property
      * @return a {@link UntypedNode}
      */
@@ -237,6 +289,10 @@ public class UpdateLineItemRequestSchemaFlatRate implements Parsable {
         writer.writeStringValue("priceType", this.getPriceType());
         writer.writeStringValue("slug", this.getSlug());
         writer.writeObjectValue("tiersMode", this.getTiersMode());
+        writer.writeObjectValue("tokenExpiryDays", this.getTokenExpiryDays());
+        writer.writeObjectValue("tokenQuantity", this.getTokenQuantity());
+        writer.writeObjectValue("tokenResetBehaviour", this.getTokenResetBehaviour());
+        writer.writeObjectValue("tokenSlug", this.getTokenSlug());
         writer.writeObjectValue("unitLabel", this.getUnitLabel());
     }
     /**
@@ -329,6 +385,34 @@ public class UpdateLineItemRequestSchemaFlatRate implements Parsable {
      */
     public void setTiersMode(@jakarta.annotation.Nullable final UntypedNode value) {
         this.tiersMode = value;
+    }
+    /**
+     * Sets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @param value Value to set for the tokenExpiryDays property.
+     */
+    public void setTokenExpiryDays(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenExpiryDays = value;
+    }
+    /**
+     * Sets the tokenQuantity property value. The tokenQuantity property
+     * @param value Value to set for the tokenQuantity property.
+     */
+    public void setTokenQuantity(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenQuantity = value;
+    }
+    /**
+     * Sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @param value Value to set for the tokenResetBehaviour property.
+     */
+    public void setTokenResetBehaviour(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenResetBehaviour = value;
+    }
+    /**
+     * Sets the tokenSlug property value. The tokenSlug property
+     * @param value Value to set for the tokenSlug property.
+     */
+    public void setTokenSlug(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenSlug = value;
     }
     /**
      * Sets the unitLabel property value. The unitLabel property

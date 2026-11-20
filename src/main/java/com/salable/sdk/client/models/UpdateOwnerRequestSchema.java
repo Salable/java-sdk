@@ -13,9 +13,16 @@ public class UpdateOwnerRequestSchema implements Parsable {
      */
     private String email;
     /**
-     * The owner property
+     * Deprecated: use `value` instead.
+     * @deprecated
+     * 
      */
+    @Deprecated
     private String owner;
+    /**
+     * The unique value used to identify the owner.
+     */
+    private String value;
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
@@ -40,18 +47,30 @@ public class UpdateOwnerRequestSchema implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
         deserializerMap.put("owner", (n) -> { this.setOwner(n.getStringValue()); });
+        deserializerMap.put("value", (n) -> { this.setValue(n.getStringValue()); });
         return deserializerMap;
     }
     /**
-     * Gets the owner property value. The owner property
+     * Gets the owner property value. Deprecated: use `value` instead.
+     * @return a {@link String}
+     * @deprecated
+     * 
+     */
+    @jakarta.annotation.Nullable
+    @Deprecated
+    public String getOwner() {
+        return this.owner;
+    }
+    /**
+     * Gets the value property value. The unique value used to identify the owner.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public String getOwner() {
-        return this.owner;
+    public String getValue() {
+        return this.value;
     }
     /**
      * Serializes information the current object
@@ -61,6 +80,7 @@ public class UpdateOwnerRequestSchema implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("email", this.getEmail());
         writer.writeStringValue("owner", this.getOwner());
+        writer.writeStringValue("value", this.getValue());
     }
     /**
      * Sets the email property value. The email property
@@ -70,10 +90,20 @@ public class UpdateOwnerRequestSchema implements Parsable {
         this.email = value;
     }
     /**
-     * Sets the owner property value. The owner property
+     * Sets the owner property value. Deprecated: use `value` instead.
      * @param value Value to set for the owner property.
+     * @deprecated
+     * 
      */
+    @Deprecated
     public void setOwner(@jakarta.annotation.Nullable final String value) {
         this.owner = value;
+    }
+    /**
+     * Sets the value property value. The unique value used to identify the owner.
+     * @param value Value to set for the value property.
+     */
+    public void setValue(@jakarta.annotation.Nullable final String value) {
+        this.value = value;
     }
 }

@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public class RecordsData implements Parsable {
+public class UsageRecordsData implements Parsable {
     /**
      * The count property
      */
@@ -34,7 +34,7 @@ public class RecordsData implements Parsable {
     /**
      * The recordedAt property
      */
-    private RecordsDataRecordedAt recordedAt;
+    private UsageRecordsDataRecordedAt recordedAt;
     /**
      * The status property
      */
@@ -50,12 +50,12 @@ public class RecordsData implements Parsable {
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
-     * @return a {@link RecordsData}
+     * @return a {@link UsageRecordsData}
      */
     @jakarta.annotation.Nonnull
-    public static RecordsData createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+    public static UsageRecordsData createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
-        return new RecordsData();
+        return new UsageRecordsData();
     }
     /**
      * Gets the count property value. The count property
@@ -85,7 +85,7 @@ public class RecordsData implements Parsable {
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("organisation", (n) -> { this.setOrganisation(n.getStringValue()); });
         deserializerMap.put("ownerId", (n) -> { this.setOwnerId(n.getStringValue()); });
-        deserializerMap.put("recordedAt", (n) -> { this.setRecordedAt(n.getObjectValue(RecordsDataRecordedAt::createFromDiscriminatorValue)); });
+        deserializerMap.put("recordedAt", (n) -> { this.setRecordedAt(n.getObjectValue(UsageRecordsDataRecordedAt::createFromDiscriminatorValue)); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
         deserializerMap.put("usageId", (n) -> { this.setUsageId(n.getStringValue()); });
@@ -117,10 +117,10 @@ public class RecordsData implements Parsable {
     }
     /**
      * Gets the recordedAt property value. The recordedAt property
-     * @return a {@link RecordsDataRecordedAt}
+     * @return a {@link UsageRecordsDataRecordedAt}
      */
     @jakarta.annotation.Nullable
-    public RecordsDataRecordedAt getRecordedAt() {
+    public UsageRecordsDataRecordedAt getRecordedAt() {
         return this.recordedAt;
     }
     /**
@@ -202,7 +202,7 @@ public class RecordsData implements Parsable {
      * Sets the recordedAt property value. The recordedAt property
      * @param value Value to set for the recordedAt property.
      */
-    public void setRecordedAt(@jakarta.annotation.Nullable final RecordsDataRecordedAt value) {
+    public void setRecordedAt(@jakarta.annotation.Nullable final UsageRecordsDataRecordedAt value) {
         this.recordedAt = value;
     }
     /**
@@ -227,31 +227,31 @@ public class RecordsData implements Parsable {
         this.usageId = value;
     }
     /**
-     * Composed type wrapper for classes {@link RecordsDataRecordedAtMember1}, {@link String}
+     * Composed type wrapper for classes {@link String}, {@link UsageRecordsDataRecordedAtMember1}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class RecordsDataRecordedAt implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link RecordsDataRecordedAtMember1}
-         */
-        private RecordsDataRecordedAtMember1 recordsDataRecordedAtMember1;
+    public static class UsageRecordsDataRecordedAt implements ComposedTypeWrapper, Parsable {
         /**
          * Composed type representation for type {@link String}
          */
         private String string;
         /**
+         * Composed type representation for type {@link UsageRecordsDataRecordedAtMember1}
+         */
+        private UsageRecordsDataRecordedAtMember1 usageRecordsDataRecordedAtMember1;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link RecordsDataRecordedAt}
+         * @return a {@link UsageRecordsDataRecordedAt}
          */
         @jakarta.annotation.Nonnull
-        public static RecordsDataRecordedAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+        public static UsageRecordsDataRecordedAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
             Objects.requireNonNull(parseNode);
-            final RecordsDataRecordedAt result = new RecordsDataRecordedAt();
+            final UsageRecordsDataRecordedAt result = new UsageRecordsDataRecordedAt();
             if (parseNode.getStringValue() != null) {
                 result.setString(parseNode.getStringValue());
             } else {
-                result.setRecordsDataRecordedAtMember1(new RecordsDataRecordedAtMember1());
+                result.setUsageRecordsDataRecordedAtMember1(new UsageRecordsDataRecordedAtMember1());
             }
             return result;
         }
@@ -261,18 +261,10 @@ public class RecordsData implements Parsable {
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getRecordsDataRecordedAtMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getRecordsDataRecordedAtMember1());
+            if (this.getUsageRecordsDataRecordedAtMember1() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getUsageRecordsDataRecordedAtMember1());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the RecordsData_recordedAtMember1 property value. Composed type representation for type {@link RecordsDataRecordedAtMember1}
-         * @return a {@link RecordsDataRecordedAtMember1}
-         */
-        @jakarta.annotation.Nullable
-        public RecordsDataRecordedAtMember1 getRecordsDataRecordedAtMember1() {
-            return this.recordsDataRecordedAtMember1;
         }
         /**
          * Gets the string property value. Composed type representation for type {@link String}
@@ -283,6 +275,14 @@ public class RecordsData implements Parsable {
             return this.string;
         }
         /**
+         * Gets the UsageRecordsData_recordedAtMember1 property value. Composed type representation for type {@link UsageRecordsDataRecordedAtMember1}
+         * @return a {@link UsageRecordsDataRecordedAtMember1}
+         */
+        @jakarta.annotation.Nullable
+        public UsageRecordsDataRecordedAtMember1 getUsageRecordsDataRecordedAtMember1() {
+            return this.usageRecordsDataRecordedAtMember1;
+        }
+        /**
          * Serializes information the current object
          * @param writer Serialization writer to use to serialize this model
          */
@@ -291,15 +291,8 @@ public class RecordsData implements Parsable {
             if (this.getString() != null) {
                 writer.writeStringValue(null, this.getString());
             } else {
-                writer.writeObjectValue(null, this.getRecordsDataRecordedAtMember1());
+                writer.writeObjectValue(null, this.getUsageRecordsDataRecordedAtMember1());
             }
-        }
-        /**
-         * Sets the RecordsData_recordedAtMember1 property value. Composed type representation for type {@link RecordsDataRecordedAtMember1}
-         * @param value Value to set for the RecordsData_recordedAtMember1 property.
-         */
-        public void setRecordsDataRecordedAtMember1(@jakarta.annotation.Nullable final RecordsDataRecordedAtMember1 value) {
-            this.recordsDataRecordedAtMember1 = value;
         }
         /**
          * Sets the string property value. Composed type representation for type {@link String}
@@ -307,6 +300,13 @@ public class RecordsData implements Parsable {
          */
         public void setString(@jakarta.annotation.Nullable final String value) {
             this.string = value;
+        }
+        /**
+         * Sets the UsageRecordsData_recordedAtMember1 property value. Composed type representation for type {@link UsageRecordsDataRecordedAtMember1}
+         * @param value Value to set for the UsageRecordsData_recordedAtMember1 property.
+         */
+        public void setUsageRecordsDataRecordedAtMember1(@jakarta.annotation.Nullable final UsageRecordsDataRecordedAtMember1 value) {
+            this.usageRecordsDataRecordedAtMember1 = value;
         }
     }
 }

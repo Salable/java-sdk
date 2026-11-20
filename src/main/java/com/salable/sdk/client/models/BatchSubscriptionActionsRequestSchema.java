@@ -13,7 +13,7 @@ public class BatchSubscriptionActionsRequestSchema implements Parsable {
      */
     private BatchSubscriptionActionsRequestSchemaAction action;
     /**
-     * The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+     * The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
      */
     private java.util.List<String> subscriptionIds;
     /**
@@ -46,7 +46,7 @@ public class BatchSubscriptionActionsRequestSchema implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+     * Gets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -70,7 +70,7 @@ public class BatchSubscriptionActionsRequestSchema implements Parsable {
         this.action = value;
     }
     /**
-     * Sets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+     * Sets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
      * @param value Value to set for the subscriptionIds property.
      */
     public void setSubscriptionIds(@jakarta.annotation.Nullable final java.util.List<String> value) {

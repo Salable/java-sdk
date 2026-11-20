@@ -44,6 +44,10 @@ public class UpdateProductRequestSchemaSettings implements Parsable {
      */
     private String successUrl;
     /**
+     * The default for whether a card is required at checkout for plans under this product. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless.
+     */
+    private UpdateProductRequestSchemaSettingsTrialCardBehaviour trialCardBehaviour;
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
      * @return a {@link UpdateProductRequestSchemaSettings}
@@ -107,7 +111,7 @@ public class UpdateProductRequestSchemaSettings implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("allowPromoCodes", (n) -> { this.setAllowPromoCodes(n.getBooleanValue()); });
         deserializerMap.put("automaticTax", (n) -> { this.setAutomaticTax(n.getBooleanValue()); });
         deserializerMap.put("cancelUrl", (n) -> { this.setCancelUrl(n.getStringValue()); });
@@ -116,6 +120,7 @@ public class UpdateProductRequestSchemaSettings implements Parsable {
         deserializerMap.put("collectShippingAddress", (n) -> { this.setCollectShippingAddress(n.getBooleanValue()); });
         deserializerMap.put("pastDueEntitlements", (n) -> { this.setPastDueEntitlements(n.getBooleanValue()); });
         deserializerMap.put("successUrl", (n) -> { this.setSuccessUrl(n.getStringValue()); });
+        deserializerMap.put("trialCardBehaviour", (n) -> { this.setTrialCardBehaviour(n.getEnumValue(UpdateProductRequestSchemaSettingsTrialCardBehaviour::forValue)); });
         return deserializerMap;
     }
     /**
@@ -135,6 +140,14 @@ public class UpdateProductRequestSchemaSettings implements Parsable {
         return this.successUrl;
     }
     /**
+     * Gets the trialCardBehaviour property value. The default for whether a card is required at checkout for plans under this product. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless.
+     * @return a {@link UpdateProductRequestSchemaSettingsTrialCardBehaviour}
+     */
+    @jakarta.annotation.Nullable
+    public UpdateProductRequestSchemaSettingsTrialCardBehaviour getTrialCardBehaviour() {
+        return this.trialCardBehaviour;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -148,6 +161,7 @@ public class UpdateProductRequestSchemaSettings implements Parsable {
         writer.writeBooleanValue("collectShippingAddress", this.getCollectShippingAddress());
         writer.writeBooleanValue("pastDueEntitlements", this.getPastDueEntitlements());
         writer.writeStringValue("successUrl", this.getSuccessUrl());
+        writer.writeEnumValue("trialCardBehaviour", this.getTrialCardBehaviour());
     }
     /**
      * Sets the allowPromoCodes property value. Whether to allow customers to enter promotional codes during checkout.
@@ -204,5 +218,12 @@ public class UpdateProductRequestSchemaSettings implements Parsable {
      */
     public void setSuccessUrl(@jakarta.annotation.Nullable final String value) {
         this.successUrl = value;
+    }
+    /**
+     * Sets the trialCardBehaviour property value. The default for whether a card is required at checkout for plans under this product. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless.
+     * @param value Value to set for the trialCardBehaviour property.
+     */
+    public void setTrialCardBehaviour(@jakarta.annotation.Nullable final UpdateProductRequestSchemaSettingsTrialCardBehaviour value) {
+        this.trialCardBehaviour = value;
     }
 }

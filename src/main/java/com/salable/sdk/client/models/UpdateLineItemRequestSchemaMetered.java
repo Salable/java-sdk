@@ -1,8 +1,11 @@
 package com.salable.sdk.client.models;
 
+import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
+import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
+import com.microsoft.kiota.serialization.UntypedNode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -61,6 +64,22 @@ public class UpdateLineItemRequestSchemaMetered implements Parsable {
      */
     private UpdateLineItemRequestSchemaMeteredTiersMode tiersMode;
     /**
+     * The tokenExpiryDays property
+     */
+    private UntypedNode tokenExpiryDays;
+    /**
+     * The tokenQuantity property
+     */
+    private UntypedNode tokenQuantity;
+    /**
+     * The tokenResetBehaviour property
+     */
+    private UntypedNode tokenResetBehaviour;
+    /**
+     * The tokenSlug property
+     */
+    private UntypedNode tokenSlug;
+    /**
      * The unitLabel property
      */
     private String unitLabel;
@@ -104,7 +123,7 @@ public class UpdateLineItemRequestSchemaMetered implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
         deserializerMap.put("allowChangingQuantity", (n) -> { this.setAllowChangingQuantity(n.getBooleanValue()); });
         deserializerMap.put("billingScheme", (n) -> { this.setBillingScheme(n.getEnumValue(UpdateLineItemRequestSchemaMeteredBillingScheme::forValue)); });
         deserializerMap.put("intervalType", (n) -> { this.setIntervalType(n.getEnumValue(UpdateLineItemRequestSchemaMeteredIntervalType::forValue)); });
@@ -117,7 +136,11 @@ public class UpdateLineItemRequestSchemaMetered implements Parsable {
         deserializerMap.put("nickname", (n) -> { this.setNickname(n.getStringValue()); });
         deserializerMap.put("priceType", (n) -> { this.setPriceType(n.getStringValue()); });
         deserializerMap.put("slug", (n) -> { this.setSlug(n.getStringValue()); });
-        deserializerMap.put("tiersMode", (n) -> { this.setTiersMode(n.getEnumValue(UpdateLineItemRequestSchemaMeteredTiersMode::forValue)); });
+        deserializerMap.put("tiersMode", (n) -> { this.setTiersMode(n.getObjectValue(UpdateLineItemRequestSchemaMeteredTiersMode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenExpiryDays", (n) -> { this.setTokenExpiryDays(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenQuantity", (n) -> { this.setTokenQuantity(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenResetBehaviour", (n) -> { this.setTokenResetBehaviour(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenSlug", (n) -> { this.setTokenSlug(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
         deserializerMap.put("unitLabel", (n) -> { this.setUnitLabel(n.getStringValue()); });
         return deserializerMap;
     }
@@ -210,6 +233,38 @@ public class UpdateLineItemRequestSchemaMetered implements Parsable {
         return this.tiersMode;
     }
     /**
+     * Gets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenExpiryDays() {
+        return this.tokenExpiryDays;
+    }
+    /**
+     * Gets the tokenQuantity property value. The tokenQuantity property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenQuantity() {
+        return this.tokenQuantity;
+    }
+    /**
+     * Gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenResetBehaviour() {
+        return this.tokenResetBehaviour;
+    }
+    /**
+     * Gets the tokenSlug property value. The tokenSlug property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenSlug() {
+        return this.tokenSlug;
+    }
+    /**
      * Gets the unitLabel property value. The unitLabel property
      * @return a {@link String}
      */
@@ -235,7 +290,11 @@ public class UpdateLineItemRequestSchemaMetered implements Parsable {
         writer.writeStringValue("nickname", this.getNickname());
         writer.writeStringValue("priceType", this.getPriceType());
         writer.writeStringValue("slug", this.getSlug());
-        writer.writeEnumValue("tiersMode", this.getTiersMode());
+        writer.writeObjectValue("tiersMode", this.getTiersMode());
+        writer.writeObjectValue("tokenExpiryDays", this.getTokenExpiryDays());
+        writer.writeObjectValue("tokenQuantity", this.getTokenQuantity());
+        writer.writeObjectValue("tokenResetBehaviour", this.getTokenResetBehaviour());
+        writer.writeObjectValue("tokenSlug", this.getTokenSlug());
         writer.writeStringValue("unitLabel", this.getUnitLabel());
     }
     /**
@@ -330,10 +389,121 @@ public class UpdateLineItemRequestSchemaMetered implements Parsable {
         this.tiersMode = value;
     }
     /**
+     * Sets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @param value Value to set for the tokenExpiryDays property.
+     */
+    public void setTokenExpiryDays(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenExpiryDays = value;
+    }
+    /**
+     * Sets the tokenQuantity property value. The tokenQuantity property
+     * @param value Value to set for the tokenQuantity property.
+     */
+    public void setTokenQuantity(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenQuantity = value;
+    }
+    /**
+     * Sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @param value Value to set for the tokenResetBehaviour property.
+     */
+    public void setTokenResetBehaviour(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenResetBehaviour = value;
+    }
+    /**
+     * Sets the tokenSlug property value. The tokenSlug property
+     * @param value Value to set for the tokenSlug property.
+     */
+    public void setTokenSlug(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenSlug = value;
+    }
+    /**
      * Sets the unitLabel property value. The unitLabel property
      * @param value Value to set for the unitLabel property.
      */
     public void setUnitLabel(@jakarta.annotation.Nullable final String value) {
         this.unitLabel = value;
+    }
+    /**
+     * Composed type wrapper for classes {@link String}, {@link UpdateLineItemRequestSchemaMeteredTiersModeMember1}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class UpdateLineItemRequestSchemaMeteredTiersMode implements ComposedTypeWrapper, Parsable {
+        /**
+         * Composed type representation for type {@link String}
+         */
+        private String string;
+        /**
+         * Composed type representation for type {@link UpdateLineItemRequestSchemaMeteredTiersModeMember1}
+         */
+        private UpdateLineItemRequestSchemaMeteredTiersModeMember1 updateLineItemRequestSchemaMeteredTiersModeMember1;
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link UpdateLineItemRequestSchemaMeteredTiersMode}
+         */
+        @jakarta.annotation.Nonnull
+        public static UpdateLineItemRequestSchemaMeteredTiersMode createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final UpdateLineItemRequestSchemaMeteredTiersMode result = new UpdateLineItemRequestSchemaMeteredTiersMode();
+            if (parseNode.getStringValue() != null) {
+                result.setString(parseNode.getStringValue());
+            } else {
+                result.setUpdateLineItemRequestSchemaMeteredTiersModeMember1(new UpdateLineItemRequestSchemaMeteredTiersModeMember1());
+            }
+            return result;
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            if (this.getUpdateLineItemRequestSchemaMeteredTiersModeMember1() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getUpdateLineItemRequestSchemaMeteredTiersModeMember1());
+            }
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the string property value. Composed type representation for type {@link String}
+         * @return a {@link String}
+         */
+        @jakarta.annotation.Nullable
+        public String getString() {
+            return this.string;
+        }
+        /**
+         * Gets the UpdateLineItemRequestSchemaMetered_tiersModeMember1 property value. Composed type representation for type {@link UpdateLineItemRequestSchemaMeteredTiersModeMember1}
+         * @return a {@link UpdateLineItemRequestSchemaMeteredTiersModeMember1}
+         */
+        @jakarta.annotation.Nullable
+        public UpdateLineItemRequestSchemaMeteredTiersModeMember1 getUpdateLineItemRequestSchemaMeteredTiersModeMember1() {
+            return this.updateLineItemRequestSchemaMeteredTiersModeMember1;
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            if (this.getString() != null) {
+                writer.writeStringValue(null, this.getString());
+            } else {
+                writer.writeObjectValue(null, this.getUpdateLineItemRequestSchemaMeteredTiersModeMember1());
+            }
+        }
+        /**
+         * Sets the string property value. Composed type representation for type {@link String}
+         * @param value Value to set for the string property.
+         */
+        public void setString(@jakarta.annotation.Nullable final String value) {
+            this.string = value;
+        }
+        /**
+         * Sets the UpdateLineItemRequestSchemaMetered_tiersModeMember1 property value. Composed type representation for type {@link UpdateLineItemRequestSchemaMeteredTiersModeMember1}
+         * @param value Value to set for the UpdateLineItemRequestSchemaMetered_tiersModeMember1 property.
+         */
+        public void setUpdateLineItemRequestSchemaMeteredTiersModeMember1(@jakarta.annotation.Nullable final UpdateLineItemRequestSchemaMeteredTiersModeMember1 value) {
+            this.updateLineItemRequestSchemaMeteredTiersModeMember1 = value;
+        }
     }
 }

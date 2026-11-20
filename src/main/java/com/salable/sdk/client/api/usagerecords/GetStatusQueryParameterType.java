@@ -7,7 +7,8 @@ import java.util.Objects;
 public enum GetStatusQueryParameterType implements ValuedEnum {
     Recorded("recorded"),
     Current("current"),
-    Final("final");
+    Final("final"),
+    Overage("overage");
     public final String value;
     GetStatusQueryParameterType(final String value) {
         this.value = value;
@@ -21,6 +22,7 @@ public enum GetStatusQueryParameterType implements ValuedEnum {
             case "recorded": return Recorded;
             case "current": return Current;
             case "final": return Final;
+            case "overage": return Overage;
             default: return null;
         }
     }

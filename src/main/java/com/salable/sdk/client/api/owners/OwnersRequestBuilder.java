@@ -10,6 +10,8 @@ import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import com.salable.sdk.client.api.owners.item.OwnersItemRequestBuilder;
+import com.salable.sdk.client.models.CreateOwnerRequestSchema;
+import com.salable.sdk.client.models.CreateOwnerResponseSchema;
 import com.salable.sdk.client.models.ErrorResponseBody;
 import com.salable.sdk.client.models.GetOwnerListSchema;
 import java.util.Collection;
@@ -39,7 +41,7 @@ public class OwnersRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public OwnersRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,stripeCustomerId*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,stripeCustomer*,stripeCustomerId*}", pathParameters);
     }
     /**
      * Instantiates a new {@link OwnersRequestBuilder} and sets the default values.
@@ -47,7 +49,7 @@ public class OwnersRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public OwnersRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,stripeCustomerId*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,stripeCustomer*,stripeCustomerId*}", rawUrl);
     }
     /**
      * List Owners
@@ -90,6 +92,52 @@ public class OwnersRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, GetOwnerListSchema::createFromDiscriminatorValue);
     }
     /**
+     * Create Owner
+     * @param body The request body
+     * @return a {@link CreateOwnerResponseSchema}
+     * @throws ErrorResponseBody When receiving a 400 status code
+     * @throws ErrorResponseBody When receiving a 401 status code
+     * @throws ErrorResponseBody When receiving a 403 status code
+     * @throws ErrorResponseBody When receiving a 404 status code
+     * @throws ErrorResponseBody When receiving a 405 status code
+     * @throws ErrorResponseBody When receiving a 409 status code
+     * @throws ErrorResponseBody When receiving a 429 status code
+     * @throws ErrorResponseBody When receiving a 500 status code
+     */
+    @jakarta.annotation.Nullable
+    public CreateOwnerResponseSchema post(@jakarta.annotation.Nonnull final CreateOwnerRequestSchema body) {
+        return post(body, null);
+    }
+    /**
+     * Create Owner
+     * @param body The request body
+     * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
+     * @return a {@link CreateOwnerResponseSchema}
+     * @throws ErrorResponseBody When receiving a 400 status code
+     * @throws ErrorResponseBody When receiving a 401 status code
+     * @throws ErrorResponseBody When receiving a 403 status code
+     * @throws ErrorResponseBody When receiving a 404 status code
+     * @throws ErrorResponseBody When receiving a 405 status code
+     * @throws ErrorResponseBody When receiving a 409 status code
+     * @throws ErrorResponseBody When receiving a 429 status code
+     * @throws ErrorResponseBody When receiving a 500 status code
+     */
+    @jakarta.annotation.Nullable
+    public CreateOwnerResponseSchema post(@jakarta.annotation.Nonnull final CreateOwnerRequestSchema body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+        Objects.requireNonNull(body);
+        final RequestInformation requestInfo = toPostRequestInformation(body, requestConfiguration);
+        final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
+        errorMapping.put("400", ErrorResponseBody::createFromDiscriminatorValue);
+        errorMapping.put("401", ErrorResponseBody::createFromDiscriminatorValue);
+        errorMapping.put("403", ErrorResponseBody::createFromDiscriminatorValue);
+        errorMapping.put("404", ErrorResponseBody::createFromDiscriminatorValue);
+        errorMapping.put("405", ErrorResponseBody::createFromDiscriminatorValue);
+        errorMapping.put("409", ErrorResponseBody::createFromDiscriminatorValue);
+        errorMapping.put("429", ErrorResponseBody::createFromDiscriminatorValue);
+        errorMapping.put("500", ErrorResponseBody::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, CreateOwnerResponseSchema::createFromDiscriminatorValue);
+    }
+    /**
      * List Owners
      * @return a {@link RequestInformation}
      */
@@ -107,6 +155,30 @@ public class OwnersRequestBuilder extends BaseRequestBuilder {
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.GET, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, GetRequestConfiguration::new, x -> x.queryParameters);
         requestInfo.headers.tryAdd("Accept", "application/json");
+        return requestInfo;
+    }
+    /**
+     * Create Owner
+     * @param body The request body
+     * @return a {@link RequestInformation}
+     */
+    @jakarta.annotation.Nonnull
+    public RequestInformation toPostRequestInformation(@jakarta.annotation.Nonnull final CreateOwnerRequestSchema body) {
+        return toPostRequestInformation(body, null);
+    }
+    /**
+     * Create Owner
+     * @param body The request body
+     * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
+     * @return a {@link RequestInformation}
+     */
+    @jakarta.annotation.Nonnull
+    public RequestInformation toPostRequestInformation(@jakarta.annotation.Nonnull final CreateOwnerRequestSchema body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+        Objects.requireNonNull(body);
+        final RequestInformation requestInfo = new RequestInformation(HttpMethod.POST, urlTemplate, pathParameters);
+        requestInfo.configure(requestConfiguration, PostRequestConfiguration::new);
+        requestInfo.headers.tryAdd("Accept", "application/json");
+        requestInfo.setContentFromParsable(requestAdapter, "application/json", body);
         return requestInfo;
     }
     /**
@@ -137,6 +209,17 @@ public class OwnersRequestBuilder extends BaseRequestBuilder {
         public Integer limit;
         @jakarta.annotation.Nullable
         public String search;
+        /**
+         * Filter by Stripe customer ID.
+         */
+        @jakarta.annotation.Nullable
+        public String stripeCustomer;
+        /**
+         * Deprecated: use `stripeCustomer` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
         @jakarta.annotation.Nullable
         public String stripeCustomerId;
         /**
@@ -150,6 +233,7 @@ public class OwnersRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("before", before);
             allQueryParams.put("limit", limit);
             allQueryParams.put("search", search);
+            allQueryParams.put("stripeCustomer", stripeCustomer);
             allQueryParams.put("stripeCustomerId", stripeCustomerId);
             allQueryParams.put("expand", expand);
             return allQueryParams;
@@ -165,5 +249,11 @@ public class OwnersRequestBuilder extends BaseRequestBuilder {
          */
         @jakarta.annotation.Nullable
         public GetQueryParameters queryParameters = new GetQueryParameters();
+    }
+    /**
+     * Configuration for the request such as headers, query parameters, and middleware options.
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public class PostRequestConfiguration extends BaseRequestConfiguration {
     }
 }

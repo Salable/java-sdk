@@ -96,6 +96,22 @@ public class GetSubscriptionPlanLineItemSchemaDataLineItem implements Additional
      */
     private UntypedNode tiersMode;
     /**
+     * The tokenExpiryDays property
+     */
+    private Integer tokenExpiryDays;
+    /**
+     * The tokenId property
+     */
+    private String tokenId;
+    /**
+     * The tokenQuantity property
+     */
+    private Integer tokenQuantity;
+    /**
+     * The tokenResetBehaviour property
+     */
+    private UntypedNode tokenResetBehaviour;
+    /**
      * The unitLabel property
      */
     private String unitLabel;
@@ -165,7 +181,7 @@ public class GetSubscriptionPlanLineItemSchemaDataLineItem implements Additional
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(22);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(26);
         deserializerMap.put("allowChangingQuantity", (n) -> { this.setAllowChangingQuantity(n.getBooleanValue()); });
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getStringValue()); });
         deserializerMap.put("billingScheme", (n) -> { this.setBillingScheme(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
@@ -186,6 +202,10 @@ public class GetSubscriptionPlanLineItemSchemaDataLineItem implements Additional
         deserializerMap.put("slug", (n) -> { this.setSlug(n.getStringValue()); });
         deserializerMap.put("stripeProductId", (n) -> { this.setStripeProductId(n.getStringValue()); });
         deserializerMap.put("tiersMode", (n) -> { this.setTiersMode(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenExpiryDays", (n) -> { this.setTokenExpiryDays(n.getIntegerValue()); });
+        deserializerMap.put("tokenId", (n) -> { this.setTokenId(n.getStringValue()); });
+        deserializerMap.put("tokenQuantity", (n) -> { this.setTokenQuantity(n.getIntegerValue()); });
+        deserializerMap.put("tokenResetBehaviour", (n) -> { this.setTokenResetBehaviour(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
         deserializerMap.put("unitLabel", (n) -> { this.setUnitLabel(n.getStringValue()); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
         return deserializerMap;
@@ -319,6 +339,38 @@ public class GetSubscriptionPlanLineItemSchemaDataLineItem implements Additional
         return this.tiersMode;
     }
     /**
+     * Gets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getTokenExpiryDays() {
+        return this.tokenExpiryDays;
+    }
+    /**
+     * Gets the tokenId property value. The tokenId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getTokenId() {
+        return this.tokenId;
+    }
+    /**
+     * Gets the tokenQuantity property value. The tokenQuantity property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getTokenQuantity() {
+        return this.tokenQuantity;
+    }
+    /**
+     * Gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenResetBehaviour() {
+        return this.tokenResetBehaviour;
+    }
+    /**
      * Gets the unitLabel property value. The unitLabel property
      * @return a {@link String}
      */
@@ -360,6 +412,10 @@ public class GetSubscriptionPlanLineItemSchemaDataLineItem implements Additional
         writer.writeStringValue("slug", this.getSlug());
         writer.writeStringValue("stripeProductId", this.getStripeProductId());
         writer.writeObjectValue("tiersMode", this.getTiersMode());
+        writer.writeIntegerValue("tokenExpiryDays", this.getTokenExpiryDays());
+        writer.writeStringValue("tokenId", this.getTokenId());
+        writer.writeIntegerValue("tokenQuantity", this.getTokenQuantity());
+        writer.writeObjectValue("tokenResetBehaviour", this.getTokenResetBehaviour());
         writer.writeStringValue("unitLabel", this.getUnitLabel());
         writer.writeStringValue("updatedAt", this.getUpdatedAt());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -510,6 +566,34 @@ public class GetSubscriptionPlanLineItemSchemaDataLineItem implements Additional
      */
     public void setTiersMode(@jakarta.annotation.Nullable final UntypedNode value) {
         this.tiersMode = value;
+    }
+    /**
+     * Sets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @param value Value to set for the tokenExpiryDays property.
+     */
+    public void setTokenExpiryDays(@jakarta.annotation.Nullable final Integer value) {
+        this.tokenExpiryDays = value;
+    }
+    /**
+     * Sets the tokenId property value. The tokenId property
+     * @param value Value to set for the tokenId property.
+     */
+    public void setTokenId(@jakarta.annotation.Nullable final String value) {
+        this.tokenId = value;
+    }
+    /**
+     * Sets the tokenQuantity property value. The tokenQuantity property
+     * @param value Value to set for the tokenQuantity property.
+     */
+    public void setTokenQuantity(@jakarta.annotation.Nullable final Integer value) {
+        this.tokenQuantity = value;
+    }
+    /**
+     * Sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @param value Value to set for the tokenResetBehaviour property.
+     */
+    public void setTokenResetBehaviour(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenResetBehaviour = value;
     }
     /**
      * Sets the unitLabel property value. The unitLabel property

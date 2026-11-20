@@ -17,7 +17,7 @@ public class RecordUsageRequestSchema implements Parsable {
      */
     private String meterSlug;
     /**
-     * The owner property
+     * Owner value to record usage for.
      */
     private String owner;
     /**
@@ -59,7 +59,7 @@ public class RecordUsageRequestSchema implements Parsable {
         return this.meterSlug;
     }
     /**
-     * Gets the owner property value. The owner property
+     * Gets the owner property value. Owner value to record usage for.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -91,7 +91,7 @@ public class RecordUsageRequestSchema implements Parsable {
         this.meterSlug = value;
     }
     /**
-     * Sets the owner property value. The owner property
+     * Sets the owner property value. Owner value to record usage for.
      * @param value Value to set for the owner property.
      */
     public void setOwner(@jakarta.annotation.Nullable final String value) {

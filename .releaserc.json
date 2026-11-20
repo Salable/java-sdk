@@ -12,7 +12,7 @@
       "@semantic-release/exec",
       {
         "prepareCmd": "./mvnw -B versions:set -DnewVersion=${nextRelease.version} -DgenerateBackupPoms=false",
-        "publishCmd": "./mvnw -B deploy -DskipTests"
+        "publishCmd": "./mvnw -B deploy -P central -DskipTests"
       }
     ],
     [

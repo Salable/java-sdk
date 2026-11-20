@@ -48,7 +48,7 @@ public class ReceiptsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ReceiptsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscriptionId*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscription*,subscriptionId*}", pathParameters);
     }
     /**
      * Instantiates a new {@link ReceiptsRequestBuilder} and sets the default values.
@@ -56,7 +56,7 @@ public class ReceiptsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ReceiptsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscriptionId*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscription*,subscriptionId*}", rawUrl);
     }
     /**
      * List Receipts
@@ -144,10 +144,19 @@ public class ReceiptsRequestBuilder extends BaseRequestBuilder {
          */
         @jakarta.annotation.Nullable
         public Integer limit;
+        /**
+         * Filter by line item ID. Accepts a comma-separated list of line item IDs.
+         */
         @jakarta.annotation.Nullable
         public String[] lineItems;
+        /**
+         * Filter by owner ID. Accepts a comma-separated list of owner IDs.
+         */
         @jakarta.annotation.Nullable
         public String[] owner;
+        /**
+         * Search by receipt ID, owner ID or value, receipt item ID, or line item ID or name.
+         */
         @jakarta.annotation.Nullable
         public String search;
         @jakarta.annotation.Nullable
@@ -155,6 +164,14 @@ public class ReceiptsRequestBuilder extends BaseRequestBuilder {
         /**
          * Returns only receipts linked to this subscription ID.
          */
+        @jakarta.annotation.Nullable
+        public String subscription;
+        /**
+         * Deprecated: use `subscription` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
         @jakarta.annotation.Nullable
         public String subscriptionId;
         /**
@@ -169,6 +186,7 @@ public class ReceiptsRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("limit", limit);
             allQueryParams.put("search", search);
             allQueryParams.put("sort", sort);
+            allQueryParams.put("subscription", subscription);
             allQueryParams.put("subscriptionId", subscriptionId);
             allQueryParams.put("expand", expand);
             allQueryParams.put("lineItems", lineItems);

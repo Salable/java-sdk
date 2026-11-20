@@ -4,21 +4,21 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public enum UpdateLineItemRequestSchemaPerSeatTiersMode implements ValuedEnum {
-    Graduated("graduated"),
-    Volume("volume");
+public enum SavePlanRequestSchemaLineItemsTokenResetBehaviour implements ValuedEnum {
+    Reset("reset"),
+    Accumulate("accumulate");
     public final String value;
-    UpdateLineItemRequestSchemaPerSeatTiersMode(final String value) {
+    SavePlanRequestSchemaLineItemsTokenResetBehaviour(final String value) {
         this.value = value;
     }
     @jakarta.annotation.Nonnull
     public String getValue() { return this.value; }
     @jakarta.annotation.Nullable
-    public static UpdateLineItemRequestSchemaPerSeatTiersMode forValue(@jakarta.annotation.Nonnull final String searchValue) {
+    public static SavePlanRequestSchemaLineItemsTokenResetBehaviour forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
-            case "graduated": return Graduated;
-            case "volume": return Volume;
+            case "reset": return Reset;
+            case "accumulate": return Accumulate;
             default: return null;
         }
     }

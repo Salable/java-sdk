@@ -9,6 +9,7 @@ import com.microsoft.kiota.RequestInformation;
 import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
+import com.salable.sdk.client.api.grantees.batch.BatchRequestBuilder;
 import com.salable.sdk.client.api.grantees.item.GranteesItemRequestBuilder;
 import com.salable.sdk.client.models.CreateGranteeRequestSchema;
 import com.salable.sdk.client.models.CreateGranteeResponseSchema;
@@ -23,6 +24,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class GranteesRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The batch property
+     * @return a {@link BatchRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public BatchRequestBuilder batch() {
+        return new BatchRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * Gets an item from the com.salable.sdk.client.api.grantees.item collection
      * @param id Resource ID
@@ -41,7 +50,7 @@ public class GranteesRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public GranteesRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/grantees{?after*,before*,groupId*,limit*,search*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/grantees{?after*,before*,entitlement*,group*,groupId*,limit*,owner*,search*}", pathParameters);
     }
     /**
      * Instantiates a new {@link GranteesRequestBuilder} and sets the default values.
@@ -49,7 +58,7 @@ public class GranteesRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public GranteesRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/grantees{?after*,before*,groupId*,limit*,search*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/grantees{?after*,before*,entitlement*,group*,groupId*,limit*,owner*,search*}", rawUrl);
     }
     /**
      * List Grantees
@@ -198,8 +207,21 @@ public class GranteesRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public String before;
         /**
+         * Returns grantees who have access to this entitlement.
+         */
+        @jakarta.annotation.Nullable
+        public String entitlement;
+        /**
          * Returns only grantees belonging to this group ID.
          */
+        @jakarta.annotation.Nullable
+        public String group;
+        /**
+         * Deprecated: use `group` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
         @jakarta.annotation.Nullable
         public String groupId;
         /**
@@ -207,6 +229,11 @@ public class GranteesRequestBuilder extends BaseRequestBuilder {
          */
         @jakarta.annotation.Nullable
         public Integer limit;
+        /**
+         * Returns only grantees with a membership belonging to this owner ID or value.
+         */
+        @jakarta.annotation.Nullable
+        public String owner;
         @jakarta.annotation.Nullable
         public String search;
         /**
@@ -218,8 +245,11 @@ public class GranteesRequestBuilder extends BaseRequestBuilder {
             final Map<String, Object> allQueryParams = new HashMap();
             allQueryParams.put("after", after);
             allQueryParams.put("before", before);
+            allQueryParams.put("entitlement", entitlement);
+            allQueryParams.put("group", group);
             allQueryParams.put("groupId", groupId);
             allQueryParams.put("limit", limit);
+            allQueryParams.put("owner", owner);
             allQueryParams.put("search", search);
             return allQueryParams;
         }

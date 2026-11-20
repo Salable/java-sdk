@@ -39,7 +39,7 @@ public class DestinationsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public DestinationsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/destinations{?after*,before*,eventId*,limit*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/destinations{?after*,before*,event*,eventId*,limit*}", pathParameters);
     }
     /**
      * Instantiates a new {@link DestinationsRequestBuilder} and sets the default values.
@@ -47,7 +47,7 @@ public class DestinationsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public DestinationsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/destinations{?after*,before*,eventId*,limit*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/destinations{?after*,before*,event*,eventId*,limit*}", rawUrl);
     }
     /**
      * A paginated endpoint that returns a list of event destinations.
@@ -132,6 +132,14 @@ public class DestinationsRequestBuilder extends BaseRequestBuilder {
          * Returns only destinations linked to this event ID.
          */
         @jakarta.annotation.Nullable
+        public String event;
+        /**
+         * Deprecated: use `event` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
+        @jakarta.annotation.Nullable
         public String eventId;
         /**
          * The number of records returned in a response. Value between 1 and 100. Defaults to 25.
@@ -147,6 +155,7 @@ public class DestinationsRequestBuilder extends BaseRequestBuilder {
             final Map<String, Object> allQueryParams = new HashMap();
             allQueryParams.put("after", after);
             allQueryParams.put("before", before);
+            allQueryParams.put("event", event);
             allQueryParams.put("eventId", eventId);
             allQueryParams.put("limit", limit);
             return allQueryParams;

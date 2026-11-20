@@ -1,6 +1,5 @@
 package com.salable.sdk.client.models;
 
-import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
@@ -8,57 +7,43 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public class GetSubscriptionPlanDetailSchemaDataPlanEntitleme implements AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    private Map<String, Object> additionalData;
+public class GetSubscriptionPlanLineItemListSchema implements Parsable {
     /**
      * The data property
      */
-    private java.util.List<DataPlanEntitlementsData> data;
+    private java.util.List<GetSubscriptionPlanLineItemListSchemaData> data;
     /**
      * The hasMore property
      */
     private Boolean hasMore;
     /**
-     * The path property
+     * The nextCursor property
      */
-    private String path;
+    private String nextCursor;
+    /**
+     * The previousCursor property
+     */
+    private String previousCursor;
     /**
      * The type property
      */
     private String type;
     /**
-     * Instantiates a new {@link GetSubscriptionPlanDetailSchemaDataPlanEntitleme} and sets the default values.
-     */
-    public GetSubscriptionPlanDetailSchemaDataPlanEntitleme() {
-        this.setAdditionalData(new HashMap<>());
-    }
-    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
-     * @return a {@link GetSubscriptionPlanDetailSchemaDataPlanEntitleme}
+     * @return a {@link GetSubscriptionPlanLineItemListSchema}
      */
     @jakarta.annotation.Nonnull
-    public static GetSubscriptionPlanDetailSchemaDataPlanEntitleme createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+    public static GetSubscriptionPlanLineItemListSchema createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
-        return new GetSubscriptionPlanDetailSchemaDataPlanEntitleme();
-    }
-    /**
-     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     * @return a {@link Map<String, Object>}
-     */
-    @jakarta.annotation.Nonnull
-    public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return new GetSubscriptionPlanLineItemListSchema();
     }
     /**
      * Gets the data property value. The data property
-     * @return a {@link java.util.List<DataPlanEntitlementsData>}
+     * @return a {@link java.util.List<GetSubscriptionPlanLineItemListSchemaData>}
      */
     @jakarta.annotation.Nullable
-    public java.util.List<DataPlanEntitlementsData> getData() {
+    public java.util.List<GetSubscriptionPlanLineItemListSchemaData> getData() {
         return this.data;
     }
     /**
@@ -67,10 +52,11 @@ public class GetSubscriptionPlanDetailSchemaDataPlanEntitleme implements Additio
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
-        deserializerMap.put("data", (n) -> { this.setData(n.getCollectionOfObjectValues(DataPlanEntitlementsData::createFromDiscriminatorValue)); });
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        deserializerMap.put("data", (n) -> { this.setData(n.getCollectionOfObjectValues(GetSubscriptionPlanLineItemListSchemaData::createFromDiscriminatorValue)); });
         deserializerMap.put("hasMore", (n) -> { this.setHasMore(n.getBooleanValue()); });
-        deserializerMap.put("path", (n) -> { this.setPath(n.getStringValue()); });
+        deserializerMap.put("nextCursor", (n) -> { this.setNextCursor(n.getStringValue()); });
+        deserializerMap.put("previousCursor", (n) -> { this.setPreviousCursor(n.getStringValue()); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
         return deserializerMap;
     }
@@ -83,12 +69,20 @@ public class GetSubscriptionPlanDetailSchemaDataPlanEntitleme implements Additio
         return this.hasMore;
     }
     /**
-     * Gets the path property value. The path property
+     * Gets the nextCursor property value. The nextCursor property
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public String getPath() {
-        return this.path;
+    public String getNextCursor() {
+        return this.nextCursor;
+    }
+    /**
+     * Gets the previousCursor property value. The previousCursor property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getPreviousCursor() {
+        return this.previousCursor;
     }
     /**
      * Gets the type property value. The type property
@@ -106,22 +100,15 @@ public class GetSubscriptionPlanDetailSchemaDataPlanEntitleme implements Additio
         Objects.requireNonNull(writer);
         writer.writeCollectionOfObjectValues("data", this.getData());
         writer.writeBooleanValue("hasMore", this.getHasMore());
-        writer.writeStringValue("path", this.getPath());
+        writer.writeStringValue("nextCursor", this.getNextCursor());
+        writer.writeStringValue("previousCursor", this.getPreviousCursor());
         writer.writeStringValue("type", this.getType());
-        writer.writeAdditionalData(this.getAdditionalData());
-    }
-    /**
-     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     * @param value Value to set for the AdditionalData property.
-     */
-    public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
-        this.additionalData = value;
     }
     /**
      * Sets the data property value. The data property
      * @param value Value to set for the data property.
      */
-    public void setData(@jakarta.annotation.Nullable final java.util.List<DataPlanEntitlementsData> value) {
+    public void setData(@jakarta.annotation.Nullable final java.util.List<GetSubscriptionPlanLineItemListSchemaData> value) {
         this.data = value;
     }
     /**
@@ -132,11 +119,18 @@ public class GetSubscriptionPlanDetailSchemaDataPlanEntitleme implements Additio
         this.hasMore = value;
     }
     /**
-     * Sets the path property value. The path property
-     * @param value Value to set for the path property.
+     * Sets the nextCursor property value. The nextCursor property
+     * @param value Value to set for the nextCursor property.
      */
-    public void setPath(@jakarta.annotation.Nullable final String value) {
-        this.path = value;
+    public void setNextCursor(@jakarta.annotation.Nullable final String value) {
+        this.nextCursor = value;
+    }
+    /**
+     * Sets the previousCursor property value. The previousCursor property
+     * @param value Value to set for the previousCursor property.
+     */
+    public void setPreviousCursor(@jakarta.annotation.Nullable final String value) {
+        this.previousCursor = value;
     }
     /**
      * Sets the type property value. The type property

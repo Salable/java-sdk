@@ -1,7 +1,9 @@
 package com.salable.sdk.client.models;
 
+import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
+import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -50,7 +52,7 @@ public class CreateCartRequestSchema implements Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
         deserializerMap.put("currency", (n) -> { this.setCurrency(n.getEnumValue(CreateCartRequestSchemaCurrency::forValue)); });
-        deserializerMap.put("interval", (n) -> { this.setInterval(n.getEnumValue(CreateCartRequestSchemaInterval::forValue)); });
+        deserializerMap.put("interval", (n) -> { this.setInterval(n.getObjectValue(CreateCartRequestSchemaInterval::createFromDiscriminatorValue)); });
         deserializerMap.put("intervalCount", (n) -> { this.setIntervalCount(n.getDoubleValue()); });
         deserializerMap.put("owner", (n) -> { this.setOwner(n.getStringValue()); });
         return deserializerMap;
@@ -86,7 +88,7 @@ public class CreateCartRequestSchema implements Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeEnumValue("currency", this.getCurrency());
-        writer.writeEnumValue("interval", this.getInterval());
+        writer.writeObjectValue("interval", this.getInterval());
         writer.writeDoubleValue("intervalCount", this.getIntervalCount());
         writer.writeStringValue("owner", this.getOwner());
     }
@@ -117,5 +119,88 @@ public class CreateCartRequestSchema implements Parsable {
      */
     public void setOwner(@jakarta.annotation.Nullable final String value) {
         this.owner = value;
+    }
+    /**
+     * Composed type wrapper for classes {@link CreateCartRequestSchemaIntervalMember1}, {@link String}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class CreateCartRequestSchemaInterval implements ComposedTypeWrapper, Parsable {
+        /**
+         * Composed type representation for type {@link CreateCartRequestSchemaIntervalMember1}
+         */
+        private CreateCartRequestSchemaIntervalMember1 createCartRequestSchemaIntervalMember1;
+        /**
+         * Composed type representation for type {@link String}
+         */
+        private String string;
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link CreateCartRequestSchemaInterval}
+         */
+        @jakarta.annotation.Nonnull
+        public static CreateCartRequestSchemaInterval createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final CreateCartRequestSchemaInterval result = new CreateCartRequestSchemaInterval();
+            if (parseNode.getStringValue() != null) {
+                result.setString(parseNode.getStringValue());
+            } else {
+                result.setCreateCartRequestSchemaIntervalMember1(new CreateCartRequestSchemaIntervalMember1());
+            }
+            return result;
+        }
+        /**
+         * Gets the CreateCartRequestSchema_intervalMember1 property value. Composed type representation for type {@link CreateCartRequestSchemaIntervalMember1}
+         * @return a {@link CreateCartRequestSchemaIntervalMember1}
+         */
+        @jakarta.annotation.Nullable
+        public CreateCartRequestSchemaIntervalMember1 getCreateCartRequestSchemaIntervalMember1() {
+            return this.createCartRequestSchemaIntervalMember1;
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            if (this.getCreateCartRequestSchemaIntervalMember1() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getCreateCartRequestSchemaIntervalMember1());
+            }
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the string property value. Composed type representation for type {@link String}
+         * @return a {@link String}
+         */
+        @jakarta.annotation.Nullable
+        public String getString() {
+            return this.string;
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            if (this.getString() != null) {
+                writer.writeStringValue(null, this.getString());
+            } else {
+                writer.writeObjectValue(null, this.getCreateCartRequestSchemaIntervalMember1());
+            }
+        }
+        /**
+         * Sets the CreateCartRequestSchema_intervalMember1 property value. Composed type representation for type {@link CreateCartRequestSchemaIntervalMember1}
+         * @param value Value to set for the CreateCartRequestSchema_intervalMember1 property.
+         */
+        public void setCreateCartRequestSchemaIntervalMember1(@jakarta.annotation.Nullable final CreateCartRequestSchemaIntervalMember1 value) {
+            this.createCartRequestSchemaIntervalMember1 = value;
+        }
+        /**
+         * Sets the string property value. Composed type representation for type {@link String}
+         * @param value Value to set for the string property.
+         */
+        public void setString(@jakarta.annotation.Nullable final String value) {
+            this.string = value;
+        }
     }
 }

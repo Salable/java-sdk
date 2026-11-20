@@ -50,7 +50,7 @@ public class SubscriptionsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public SubscriptionsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,priceId*,products,search*,sort*,status*,stripePriceId*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,price*,priceId*,products,search*,sort*,status*,stripePrice*,stripePriceId*}", pathParameters);
     }
     /**
      * Instantiates a new {@link SubscriptionsRequestBuilder} and sets the default values.
@@ -58,7 +58,7 @@ public class SubscriptionsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public SubscriptionsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,priceId*,products,search*,sort*,status*,stripePriceId*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,price*,priceId*,products,search*,sort*,status*,stripePrice*,stripePriceId*}", rawUrl);
     }
     /**
      * Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
@@ -228,7 +228,7 @@ public class SubscriptionsRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public Integer limit;
         /**
-         * Returns only subscriptions belonging to this owner.
+         * Returns only subscriptions belonging to this owner ID or value.
          */
         @jakarta.annotation.Nullable
         public String owner;
@@ -240,6 +240,14 @@ public class SubscriptionsRequestBuilder extends BaseRequestBuilder {
         /**
          * Returns subscriptions that include a subscription plan line item linked to this price ID.
          */
+        @jakarta.annotation.Nullable
+        public String price;
+        /**
+         * Deprecated: use `price` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
         @jakarta.annotation.Nullable
         public String priceId;
         /**
@@ -266,6 +274,14 @@ public class SubscriptionsRequestBuilder extends BaseRequestBuilder {
          * Returns subscriptions that include a subscription plan line item with this Stripe price ID.
          */
         @jakarta.annotation.Nullable
+        public String stripePrice;
+        /**
+         * Deprecated: use `stripePrice` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
+        @jakarta.annotation.Nullable
         public String stripePriceId;
         /**
          * Extracts the query parameters into a map for the URI template parsing.
@@ -279,10 +295,12 @@ public class SubscriptionsRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("id", id);
             allQueryParams.put("limit", limit);
             allQueryParams.put("owner", owner);
+            allQueryParams.put("price", price);
             allQueryParams.put("priceId", priceId);
             allQueryParams.put("search", search);
             allQueryParams.put("sort", sort);
             allQueryParams.put("status", status);
+            allQueryParams.put("stripePrice", stripePrice);
             allQueryParams.put("stripePriceId", stripePriceId);
             allQueryParams.put("expand", expand);
             allQueryParams.put("plans", plans);

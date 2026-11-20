@@ -1,5 +1,6 @@
 package com.salable.sdk.client.models;
 
+import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
@@ -57,6 +58,10 @@ public class Settings implements Parsable {
      * The successUrl property
      */
     private String successUrl;
+    /**
+     * The trialCardBehaviour property
+     */
+    private SettingsTrialCardBehaviour trialCardBehaviour;
     /**
      * The updatedAt property
      */
@@ -133,7 +138,7 @@ public class Settings implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(13);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
         deserializerMap.put("allowPromoCodes", (n) -> { this.setAllowPromoCodes(n.getBooleanValue()); });
         deserializerMap.put("automaticTax", (n) -> { this.setAutomaticTax(n.getBooleanValue()); });
         deserializerMap.put("cancelUrl", (n) -> { this.setCancelUrl(n.getStringValue()); });
@@ -146,6 +151,7 @@ public class Settings implements Parsable {
         deserializerMap.put("pastDueEntitlements", (n) -> { this.setPastDueEntitlements(n.getBooleanValue()); });
         deserializerMap.put("productId", (n) -> { this.setProductId(n.getStringValue()); });
         deserializerMap.put("successUrl", (n) -> { this.setSuccessUrl(n.getStringValue()); });
+        deserializerMap.put("trialCardBehaviour", (n) -> { this.setTrialCardBehaviour(n.getObjectValue(SettingsTrialCardBehaviour::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
         return deserializerMap;
     }
@@ -190,6 +196,14 @@ public class Settings implements Parsable {
         return this.successUrl;
     }
     /**
+     * Gets the trialCardBehaviour property value. The trialCardBehaviour property
+     * @return a {@link SettingsTrialCardBehaviour}
+     */
+    @jakarta.annotation.Nullable
+    public SettingsTrialCardBehaviour getTrialCardBehaviour() {
+        return this.trialCardBehaviour;
+    }
+    /**
      * Gets the updatedAt property value. The updatedAt property
      * @return a {@link String}
      */
@@ -215,6 +229,7 @@ public class Settings implements Parsable {
         writer.writeBooleanValue("pastDueEntitlements", this.getPastDueEntitlements());
         writer.writeStringValue("productId", this.getProductId());
         writer.writeStringValue("successUrl", this.getSuccessUrl());
+        writer.writeObjectValue("trialCardBehaviour", this.getTrialCardBehaviour());
         writer.writeStringValue("updatedAt", this.getUpdatedAt());
     }
     /**
@@ -302,10 +317,74 @@ public class Settings implements Parsable {
         this.successUrl = value;
     }
     /**
+     * Sets the trialCardBehaviour property value. The trialCardBehaviour property
+     * @param value Value to set for the trialCardBehaviour property.
+     */
+    public void setTrialCardBehaviour(@jakarta.annotation.Nullable final SettingsTrialCardBehaviour value) {
+        this.trialCardBehaviour = value;
+    }
+    /**
      * Sets the updatedAt property value. The updatedAt property
      * @param value Value to set for the updatedAt property.
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final String value) {
         this.updatedAt = value;
+    }
+    /**
+     * Composed type wrapper for classes {@link String}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class SettingsTrialCardBehaviour implements ComposedTypeWrapper, Parsable {
+        /**
+         * Composed type representation for type {@link String}
+         */
+        private String string;
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link SettingsTrialCardBehaviour}
+         */
+        @jakarta.annotation.Nonnull
+        public static SettingsTrialCardBehaviour createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final SettingsTrialCardBehaviour result = new SettingsTrialCardBehaviour();
+            if (parseNode.getStringValue() != null) {
+                result.setString(parseNode.getStringValue());
+            }
+            return result;
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the string property value. Composed type representation for type {@link String}
+         * @return a {@link String}
+         */
+        @jakarta.annotation.Nullable
+        public String getString() {
+            return this.string;
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            if (this.getString() != null) {
+                writer.writeStringValue(null, this.getString());
+            }
+        }
+        /**
+         * Sets the string property value. Composed type representation for type {@link String}
+         * @param value Value to set for the string property.
+         */
+        public void setString(@jakarta.annotation.Nullable final String value) {
+            this.string = value;
+        }
     }
 }

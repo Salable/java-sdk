@@ -39,7 +39,7 @@ public class CurrencyOptionsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public CurrencyOptionsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/currency-options{?after*,before*,expand,limit*,priceId*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/currency-options{?after*,before*,expand,limit*,price*,priceId*}", pathParameters);
     }
     /**
      * Instantiates a new {@link CurrencyOptionsRequestBuilder} and sets the default values.
@@ -47,7 +47,7 @@ public class CurrencyOptionsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public CurrencyOptionsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/currency-options{?after*,before*,expand,limit*,priceId*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/currency-options{?after*,before*,expand,limit*,price*,priceId*}", rawUrl);
     }
     /**
      * List Currency Options
@@ -139,6 +139,14 @@ public class CurrencyOptionsRequestBuilder extends BaseRequestBuilder {
          * Returns only currency options linked to this price ID.
          */
         @jakarta.annotation.Nullable
+        public String price;
+        /**
+         * Deprecated: use `price` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
+        @jakarta.annotation.Nullable
         public String priceId;
         /**
          * Extracts the query parameters into a map for the URI template parsing.
@@ -150,6 +158,7 @@ public class CurrencyOptionsRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("after", after);
             allQueryParams.put("before", before);
             allQueryParams.put("limit", limit);
+            allQueryParams.put("price", price);
             allQueryParams.put("priceId", priceId);
             allQueryParams.put("expand", expand);
             return allQueryParams;

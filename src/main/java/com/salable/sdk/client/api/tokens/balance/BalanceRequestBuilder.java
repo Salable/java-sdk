@@ -112,7 +112,7 @@ public class BalanceRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
         /**
-         * Owner value to retrieve the active token balances for.
+         * Owner value to retrieve the token balances for.
          */
         @jakarta.annotation.Nullable
         public String owner;

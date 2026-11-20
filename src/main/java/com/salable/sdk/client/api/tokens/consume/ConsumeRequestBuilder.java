@@ -36,7 +36,7 @@ public class ConsumeRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/api/tokens/consume", rawUrl);
     }
     /**
-     * Consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+     * Consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
      * @param body The request body
      * @throws ErrorResponseBody When receiving a 400 status code
      * @throws ErrorResponseBody When receiving a 401 status code
@@ -52,7 +52,7 @@ public class ConsumeRequestBuilder extends BaseRequestBuilder {
         post(body, null);
     }
     /**
-     * Consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+     * Consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws ErrorResponseBody When receiving a 400 status code
@@ -81,7 +81,7 @@ public class ConsumeRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+     * Consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -90,7 +90,7 @@ public class ConsumeRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+     * Consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

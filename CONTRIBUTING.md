@@ -37,12 +37,17 @@ Commit `openapi.yaml` and `src/main/java/com/salable/sdk/client/` (including `ki
 
 Use conventional commits. `feat` and `fix` drive minor and patch releases. A breaking spec change uses `feat!:` or a `BREAKING CHANGE:` footer.
 
-Publish the preview from the `beta` branch. semantic-release tags that branch as `v1.0.0-beta.1`, `v1.0.0-beta.2`, and so on, marks the GitHub Release as a prerelease, and deploys the jar to GitHub Packages. Maven will not select those versions for a dependency on `1.0.0`.
+Publish the preview from the `beta` branch. semantic-release tags that branch as `v1.0.0-beta.1`, `v1.0.0-beta.2`, and so on, marks the GitHub Release as a prerelease, and publishes the signed jar to Maven Central. Maven will not select those versions for a dependency on `1.0.0`.
 
 Merge `beta` into `main` only after the OpenAPI names have settled. A push to `main` tags the stable `v1.0.0` line, which is the compatibility promise. Until that merge, do not push these commits to `main`.
 
-## GitHub Packages
+## Maven Central
 
-semantic-release creates the GitHub tag and changelog, then runs `./mvnw deploy`. That publish needs the GitHub App installed on this repository with permission to write contents and packages. The repository needs the `APP_ID` variable and `PRIVATE_KEY` secret used by the other Salable SDKs.
+semantic-release creates the GitHub tag and changelog, then runs `./mvnw deploy -P central`. That profile signs the artifacts, attaches Javadoc, and uploads the bundle with `central-publishing-maven-plugin`. Central publishes it after validation.
 
-The first successful deploy creates `com.salable:salable-sdk` on GitHub Packages. Later beta tags publish the next `1.0.0-beta.N` version to the same package.
+Before the first release:
+
+1. Verify the `com.salable` namespace at [central.sonatype.com](https://central.sonatype.com).
+2. Generate a user token and store it as the `CENTRAL_USERNAME` and `CENTRAL_PASSWORD` secrets.
+3. Store an ASCII-armored GPG private key as `GPG_PRIVATE_KEY` and its passphrase as `MAVEN_GPG_PASSPHRASE`.
+4. Install the `java-sdk-release` GitHub App on `Salable/java-sdk` with **Contents**, **Issues**, and **Pull requests** set to read and write. Set the `CLIENT_ID` variable to the app's Client ID and `PRIVATE_KEY` to its private key. The app tags the release. It does not publish to Central.

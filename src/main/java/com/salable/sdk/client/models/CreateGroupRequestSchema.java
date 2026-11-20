@@ -11,13 +11,13 @@ public class CreateGroupRequestSchema implements Parsable {
     /**
      * Create new or connect existing grantees to the group. To connect an existing grantee use it&apos;s granteeId value.
      */
-    private java.util.List<Grantees> grantees;
+    private java.util.List<CreateGroupRequestSchemaGrantees> grantees;
     /**
      * The name property
      */
     private String name;
     /**
-     * The owner property
+     * An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
      */
     private String owner;
     /**
@@ -37,17 +37,17 @@ public class CreateGroupRequestSchema implements Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
-        deserializerMap.put("grantees", (n) -> { this.setGrantees(n.getCollectionOfObjectValues(Grantees::createFromDiscriminatorValue)); });
+        deserializerMap.put("grantees", (n) -> { this.setGrantees(n.getCollectionOfObjectValues(CreateGroupRequestSchemaGrantees::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("owner", (n) -> { this.setOwner(n.getStringValue()); });
         return deserializerMap;
     }
     /**
      * Gets the grantees property value. Create new or connect existing grantees to the group. To connect an existing grantee use it&apos;s granteeId value.
-     * @return a {@link java.util.List<Grantees>}
+     * @return a {@link java.util.List<CreateGroupRequestSchemaGrantees>}
      */
     @jakarta.annotation.Nullable
-    public java.util.List<Grantees> getGrantees() {
+    public java.util.List<CreateGroupRequestSchemaGrantees> getGrantees() {
         return this.grantees;
     }
     /**
@@ -59,7 +59,7 @@ public class CreateGroupRequestSchema implements Parsable {
         return this.name;
     }
     /**
-     * Gets the owner property value. The owner property
+     * Gets the owner property value. An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -80,7 +80,7 @@ public class CreateGroupRequestSchema implements Parsable {
      * Sets the grantees property value. Create new or connect existing grantees to the group. To connect an existing grantee use it&apos;s granteeId value.
      * @param value Value to set for the grantees property.
      */
-    public void setGrantees(@jakarta.annotation.Nullable final java.util.List<Grantees> value) {
+    public void setGrantees(@jakarta.annotation.Nullable final java.util.List<CreateGroupRequestSchemaGrantees> value) {
         this.grantees = value;
     }
     /**
@@ -91,7 +91,7 @@ public class CreateGroupRequestSchema implements Parsable {
         this.name = value;
     }
     /**
-     * Sets the owner property value. The owner property
+     * Sets the owner property value. An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
      * @param value Value to set for the owner property.
      */
     public void setOwner(@jakarta.annotation.Nullable final String value) {

@@ -145,7 +145,7 @@ public class SubscriptionPlansRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public Integer limit;
         /**
-         * Returns only subscription plans belonging to this owner.
+         * Returns only subscription plans belonging to this owner ID or value.
          */
         @jakarta.annotation.Nullable
         public String owner;

@@ -11,7 +11,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class UpdateSubscriptionItemsRequestSchema implements Parsable {
     /**
-     * The list of plan changes to apply to the subscription.
+     * The list of plan changes to apply to the subscription. Maximum of 100 items per request.
      */
     private java.util.List<UpdateSubscriptionItemsRequestSchemaItems> items;
     /**
@@ -40,7 +40,7 @@ public class UpdateSubscriptionItemsRequestSchema implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the items property value. The list of plan changes to apply to the subscription.
+     * Gets the items property value. The list of plan changes to apply to the subscription. Maximum of 100 items per request.
      * @return a {@link java.util.List<UpdateSubscriptionItemsRequestSchemaItems>}
      */
     @jakarta.annotation.Nullable
@@ -65,7 +65,7 @@ public class UpdateSubscriptionItemsRequestSchema implements Parsable {
         writer.writeEnumValue("proration", this.getProration());
     }
     /**
-     * Sets the items property value. The list of plan changes to apply to the subscription.
+     * Sets the items property value. The list of plan changes to apply to the subscription. Maximum of 100 items per request.
      * @param value Value to set for the items property.
      */
     public void setItems(@jakarta.annotation.Nullable final java.util.List<UpdateSubscriptionItemsRequestSchemaItems> value) {

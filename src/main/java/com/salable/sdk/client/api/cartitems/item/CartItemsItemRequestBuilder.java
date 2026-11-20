@@ -35,7 +35,7 @@ public class CartItemsItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/api/cart-items/{id}", rawUrl);
     }
     /**
-     * Delete Cart
+     * Delete Cart Item
      * @throws ErrorResponseBody When receiving a 400 status code
      * @throws ErrorResponseBody When receiving a 401 status code
      * @throws ErrorResponseBody When receiving a 403 status code
@@ -48,7 +48,7 @@ public class CartItemsItemRequestBuilder extends BaseRequestBuilder {
         delete(null);
     }
     /**
-     * Delete Cart
+     * Delete Cart Item
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws ErrorResponseBody When receiving a 400 status code
      * @throws ErrorResponseBody When receiving a 401 status code
@@ -71,7 +71,7 @@ public class CartItemsItemRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Delete Cart
+     * Delete Cart Item
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -79,7 +79,7 @@ public class CartItemsItemRequestBuilder extends BaseRequestBuilder {
         return toDeleteRequestInformation(null);
     }
     /**
-     * Delete Cart
+     * Delete Cart Item
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

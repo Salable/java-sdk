@@ -41,7 +41,7 @@ public class GroupsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public GroupsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*,search*}", pathParameters);
     }
     /**
      * Instantiates a new {@link GroupsRequestBuilder} and sets the default values.
@@ -49,7 +49,7 @@ public class GroupsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public GroupsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*,search*}", rawUrl);
     }
     /**
      * List Groups
@@ -204,8 +204,16 @@ public class GroupsRequestBuilder extends BaseRequestBuilder {
          */
         @jakarta.annotation.Nullable
         public Integer limit;
+        /**
+         * Filter by owner ID or value.
+         */
         @jakarta.annotation.Nullable
         public String owner;
+        /**
+         * Search by group name.
+         */
+        @jakarta.annotation.Nullable
+        public String search;
         /**
          * Extracts the query parameters into a map for the URI template parsing.
          * @return a {@link Map<String, Object>}
@@ -217,6 +225,7 @@ public class GroupsRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("before", before);
             allQueryParams.put("limit", limit);
             allQueryParams.put("owner", owner);
+            allQueryParams.put("search", search);
             allQueryParams.put("expand", expand);
             return allQueryParams;
         }

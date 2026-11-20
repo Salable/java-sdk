@@ -26,7 +26,7 @@ public class MessagesRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public MessagesRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/ai/messages{?after*,before*,conversationId*,limit*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/ai/messages{?after*,before*,conversation*,conversationId*,limit*}", pathParameters);
     }
     /**
      * Instantiates a new {@link MessagesRequestBuilder} and sets the default values.
@@ -34,7 +34,7 @@ public class MessagesRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public MessagesRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/ai/messages{?after*,before*,conversationId*,limit*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/ai/messages{?after*,before*,conversation*,conversationId*,limit*}", rawUrl);
     }
     /**
      * List AI Messages
@@ -119,6 +119,14 @@ public class MessagesRequestBuilder extends BaseRequestBuilder {
          * Returns only messages belonging to this conversation ID.
          */
         @jakarta.annotation.Nullable
+        public String conversation;
+        /**
+         * Deprecated: use `conversation` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
+        @jakarta.annotation.Nullable
         public String conversationId;
         /**
          * The number of records returned in a response. Value between 1 and 100. Defaults to 25.
@@ -134,6 +142,7 @@ public class MessagesRequestBuilder extends BaseRequestBuilder {
             final Map<String, Object> allQueryParams = new HashMap();
             allQueryParams.put("after", after);
             allQueryParams.put("before", before);
+            allQueryParams.put("conversation", conversation);
             allQueryParams.put("conversationId", conversationId);
             allQueryParams.put("limit", limit);
             return allQueryParams;

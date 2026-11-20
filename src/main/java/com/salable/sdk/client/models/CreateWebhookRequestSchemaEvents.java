@@ -11,7 +11,11 @@ public enum CreateWebhookRequestSchemaEvents implements ValuedEnum {
     Usage_finalised("usage_finalised"),
     Usage_recorded("usage_recorded"),
     Receipt_created("receipt_created"),
-    Owner_updated("owner_updated");
+    Owner_updated("owner_updated"),
+    Tokens_accrued("tokens_accrued"),
+    Tokens_consumed("tokens_consumed"),
+    Tokens_overage("tokens_overage"),
+    Tokens_expired("tokens_expired");
     public final String value;
     CreateWebhookRequestSchemaEvents(final String value) {
         this.value = value;
@@ -29,6 +33,10 @@ public enum CreateWebhookRequestSchemaEvents implements ValuedEnum {
             case "usage_recorded": return Usage_recorded;
             case "receipt_created": return Receipt_created;
             case "owner_updated": return Owner_updated;
+            case "tokens_accrued": return Tokens_accrued;
+            case "tokens_consumed": return Tokens_consumed;
+            case "tokens_overage": return Tokens_overage;
+            case "tokens_expired": return Tokens_expired;
             default: return null;
         }
     }

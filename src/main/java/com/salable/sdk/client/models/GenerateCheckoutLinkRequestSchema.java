@@ -41,7 +41,7 @@ public class GenerateCheckoutLinkRequestSchema implements Parsable {
      */
     private String email;
     /**
-     * Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+     * Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans&apos; parent product settings have differing trial card behaviour.
      */
     private GenerateCheckoutLinkRequestSchemaPaymentMethodCollection paymentMethodCollection;
     /**
@@ -147,7 +147,7 @@ public class GenerateCheckoutLinkRequestSchema implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+     * Gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans&apos; parent product settings have differing trial card behaviour.
      * @return a {@link GenerateCheckoutLinkRequestSchemaPaymentMethodCollection}
      */
     @jakarta.annotation.Nullable
@@ -245,7 +245,7 @@ public class GenerateCheckoutLinkRequestSchema implements Parsable {
         this.email = value;
     }
     /**
-     * Sets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+     * Sets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans&apos; parent product settings have differing trial card behaviour.
      * @param value Value to set for the paymentMethodCollection property.
      */
     public void setPaymentMethodCollection(@jakarta.annotation.Nullable final GenerateCheckoutLinkRequestSchemaPaymentMethodCollection value) {

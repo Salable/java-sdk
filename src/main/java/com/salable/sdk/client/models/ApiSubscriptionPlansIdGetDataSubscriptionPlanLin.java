@@ -4,7 +4,6 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
-import com.microsoft.kiota.serialization.UntypedNode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -15,61 +14,21 @@ public class ApiSubscriptionPlansIdGetDataSubscriptionPlanLin implements Additio
      */
     private Map<String, Object> additionalData;
     /**
-     * The createdAt property
+     * The data property
      */
-    private String createdAt;
+    private java.util.List<UsageRecordsData> data;
     /**
-     * The expiryDate property
+     * The hasMore property
      */
-    private String expiryDate;
+    private Boolean hasMore;
     /**
-     * The id property
+     * The path property
      */
-    private String id;
-    /**
-     * The lineItem property
-     */
-    private GetDataSubscriptionPlanLineItemsDataLineItem lineItem;
-    /**
-     * The lineItemStripeProductId property
-     */
-    private String lineItemStripeProductId;
-    /**
-     * The organisation property
-     */
-    private String organisation;
-    /**
-     * The quantity property
-     */
-    private Integer quantity;
-    /**
-     * The stripePriceId property
-     */
-    private String stripePriceId;
-    /**
-     * The stripeSubscriptionItemId property
-     */
-    private String stripeSubscriptionItemId;
-    /**
-     * The subscriptionPlanId property
-     */
-    private String subscriptionPlanId;
+    private String path;
     /**
      * The type property
      */
-    private UntypedNode type;
-    /**
-     * The updatedAt property
-     */
-    private String updatedAt;
-    /**
-     * The usage property
-     */
-    private DataUsage usage;
-    /**
-     * The usageId property
-     */
-    private String usageId;
+    private String type;
     /**
      * Instantiates a new {@link ApiSubscriptionPlansIdGetDataSubscriptionPlanLin} and sets the default values.
      */
@@ -95,20 +54,12 @@ public class ApiSubscriptionPlansIdGetDataSubscriptionPlanLin implements Additio
         return this.additionalData;
     }
     /**
-     * Gets the createdAt property value. The createdAt property
-     * @return a {@link String}
+     * Gets the data property value. The data property
+     * @return a {@link java.util.List<UsageRecordsData>}
      */
     @jakarta.annotation.Nullable
-    public String getCreatedAt() {
-        return this.createdAt;
-    }
-    /**
-     * Gets the expiryDate property value. The expiryDate property
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getExpiryDate() {
-        return this.expiryDate;
+    public java.util.List<UsageRecordsData> getData() {
+        return this.data;
     }
     /**
      * The deserialization information for the current model
@@ -116,118 +67,36 @@ public class ApiSubscriptionPlansIdGetDataSubscriptionPlanLin implements Additio
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
-        deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getStringValue()); });
-        deserializerMap.put("expiryDate", (n) -> { this.setExpiryDate(n.getStringValue()); });
-        deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("lineItem", (n) -> { this.setLineItem(n.getObjectValue(GetDataSubscriptionPlanLineItemsDataLineItem::createFromDiscriminatorValue)); });
-        deserializerMap.put("lineItemStripeProductId", (n) -> { this.setLineItemStripeProductId(n.getStringValue()); });
-        deserializerMap.put("organisation", (n) -> { this.setOrganisation(n.getStringValue()); });
-        deserializerMap.put("quantity", (n) -> { this.setQuantity(n.getIntegerValue()); });
-        deserializerMap.put("stripePriceId", (n) -> { this.setStripePriceId(n.getStringValue()); });
-        deserializerMap.put("stripeSubscriptionItemId", (n) -> { this.setStripeSubscriptionItemId(n.getStringValue()); });
-        deserializerMap.put("subscriptionPlanId", (n) -> { this.setSubscriptionPlanId(n.getStringValue()); });
-        deserializerMap.put("type", (n) -> { this.setType(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
-        deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
-        deserializerMap.put("usage", (n) -> { this.setUsage(n.getObjectValue(DataUsage::createFromDiscriminatorValue)); });
-        deserializerMap.put("usageId", (n) -> { this.setUsageId(n.getStringValue()); });
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        deserializerMap.put("data", (n) -> { this.setData(n.getCollectionOfObjectValues(UsageRecordsData::createFromDiscriminatorValue)); });
+        deserializerMap.put("hasMore", (n) -> { this.setHasMore(n.getBooleanValue()); });
+        deserializerMap.put("path", (n) -> { this.setPath(n.getStringValue()); });
+        deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
         return deserializerMap;
     }
     /**
-     * Gets the id property value. The id property
+     * Gets the hasMore property value. The hasMore property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getHasMore() {
+        return this.hasMore;
+    }
+    /**
+     * Gets the path property value. The path property
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public String getId() {
-        return this.id;
-    }
-    /**
-     * Gets the lineItem property value. The lineItem property
-     * @return a {@link GetDataSubscriptionPlanLineItemsDataLineItem}
-     */
-    @jakarta.annotation.Nullable
-    public GetDataSubscriptionPlanLineItemsDataLineItem getLineItem() {
-        return this.lineItem;
-    }
-    /**
-     * Gets the lineItemStripeProductId property value. The lineItemStripeProductId property
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getLineItemStripeProductId() {
-        return this.lineItemStripeProductId;
-    }
-    /**
-     * Gets the organisation property value. The organisation property
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getOrganisation() {
-        return this.organisation;
-    }
-    /**
-     * Gets the quantity property value. The quantity property
-     * @return a {@link Integer}
-     */
-    @jakarta.annotation.Nullable
-    public Integer getQuantity() {
-        return this.quantity;
-    }
-    /**
-     * Gets the stripePriceId property value. The stripePriceId property
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getStripePriceId() {
-        return this.stripePriceId;
-    }
-    /**
-     * Gets the stripeSubscriptionItemId property value. The stripeSubscriptionItemId property
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getStripeSubscriptionItemId() {
-        return this.stripeSubscriptionItemId;
-    }
-    /**
-     * Gets the subscriptionPlanId property value. The subscriptionPlanId property
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getSubscriptionPlanId() {
-        return this.subscriptionPlanId;
+    public String getPath() {
+        return this.path;
     }
     /**
      * Gets the type property value. The type property
-     * @return a {@link UntypedNode}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getType() {
+    public String getType() {
         return this.type;
-    }
-    /**
-     * Gets the updatedAt property value. The updatedAt property
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getUpdatedAt() {
-        return this.updatedAt;
-    }
-    /**
-     * Gets the usage property value. The usage property
-     * @return a {@link DataUsage}
-     */
-    @jakarta.annotation.Nullable
-    public DataUsage getUsage() {
-        return this.usage;
-    }
-    /**
-     * Gets the usageId property value. The usageId property
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getUsageId() {
-        return this.usageId;
     }
     /**
      * Serializes information the current object
@@ -235,20 +104,10 @@ public class ApiSubscriptionPlansIdGetDataSubscriptionPlanLin implements Additio
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeStringValue("createdAt", this.getCreatedAt());
-        writer.writeStringValue("expiryDate", this.getExpiryDate());
-        writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("lineItem", this.getLineItem());
-        writer.writeStringValue("lineItemStripeProductId", this.getLineItemStripeProductId());
-        writer.writeStringValue("organisation", this.getOrganisation());
-        writer.writeIntegerValue("quantity", this.getQuantity());
-        writer.writeStringValue("stripePriceId", this.getStripePriceId());
-        writer.writeStringValue("stripeSubscriptionItemId", this.getStripeSubscriptionItemId());
-        writer.writeStringValue("subscriptionPlanId", this.getSubscriptionPlanId());
-        writer.writeObjectValue("type", this.getType());
-        writer.writeStringValue("updatedAt", this.getUpdatedAt());
-        writer.writeObjectValue("usage", this.getUsage());
-        writer.writeStringValue("usageId", this.getUsageId());
+        writer.writeCollectionOfObjectValues("data", this.getData());
+        writer.writeBooleanValue("hasMore", this.getHasMore());
+        writer.writeStringValue("path", this.getPath());
+        writer.writeStringValue("type", this.getType());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -259,101 +118,31 @@ public class ApiSubscriptionPlansIdGetDataSubscriptionPlanLin implements Additio
         this.additionalData = value;
     }
     /**
-     * Sets the createdAt property value. The createdAt property
-     * @param value Value to set for the createdAt property.
+     * Sets the data property value. The data property
+     * @param value Value to set for the data property.
      */
-    public void setCreatedAt(@jakarta.annotation.Nullable final String value) {
-        this.createdAt = value;
+    public void setData(@jakarta.annotation.Nullable final java.util.List<UsageRecordsData> value) {
+        this.data = value;
     }
     /**
-     * Sets the expiryDate property value. The expiryDate property
-     * @param value Value to set for the expiryDate property.
+     * Sets the hasMore property value. The hasMore property
+     * @param value Value to set for the hasMore property.
      */
-    public void setExpiryDate(@jakarta.annotation.Nullable final String value) {
-        this.expiryDate = value;
+    public void setHasMore(@jakarta.annotation.Nullable final Boolean value) {
+        this.hasMore = value;
     }
     /**
-     * Sets the id property value. The id property
-     * @param value Value to set for the id property.
+     * Sets the path property value. The path property
+     * @param value Value to set for the path property.
      */
-    public void setId(@jakarta.annotation.Nullable final String value) {
-        this.id = value;
-    }
-    /**
-     * Sets the lineItem property value. The lineItem property
-     * @param value Value to set for the lineItem property.
-     */
-    public void setLineItem(@jakarta.annotation.Nullable final GetDataSubscriptionPlanLineItemsDataLineItem value) {
-        this.lineItem = value;
-    }
-    /**
-     * Sets the lineItemStripeProductId property value. The lineItemStripeProductId property
-     * @param value Value to set for the lineItemStripeProductId property.
-     */
-    public void setLineItemStripeProductId(@jakarta.annotation.Nullable final String value) {
-        this.lineItemStripeProductId = value;
-    }
-    /**
-     * Sets the organisation property value. The organisation property
-     * @param value Value to set for the organisation property.
-     */
-    public void setOrganisation(@jakarta.annotation.Nullable final String value) {
-        this.organisation = value;
-    }
-    /**
-     * Sets the quantity property value. The quantity property
-     * @param value Value to set for the quantity property.
-     */
-    public void setQuantity(@jakarta.annotation.Nullable final Integer value) {
-        this.quantity = value;
-    }
-    /**
-     * Sets the stripePriceId property value. The stripePriceId property
-     * @param value Value to set for the stripePriceId property.
-     */
-    public void setStripePriceId(@jakarta.annotation.Nullable final String value) {
-        this.stripePriceId = value;
-    }
-    /**
-     * Sets the stripeSubscriptionItemId property value. The stripeSubscriptionItemId property
-     * @param value Value to set for the stripeSubscriptionItemId property.
-     */
-    public void setStripeSubscriptionItemId(@jakarta.annotation.Nullable final String value) {
-        this.stripeSubscriptionItemId = value;
-    }
-    /**
-     * Sets the subscriptionPlanId property value. The subscriptionPlanId property
-     * @param value Value to set for the subscriptionPlanId property.
-     */
-    public void setSubscriptionPlanId(@jakarta.annotation.Nullable final String value) {
-        this.subscriptionPlanId = value;
+    public void setPath(@jakarta.annotation.Nullable final String value) {
+        this.path = value;
     }
     /**
      * Sets the type property value. The type property
      * @param value Value to set for the type property.
      */
-    public void setType(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setType(@jakarta.annotation.Nullable final String value) {
         this.type = value;
-    }
-    /**
-     * Sets the updatedAt property value. The updatedAt property
-     * @param value Value to set for the updatedAt property.
-     */
-    public void setUpdatedAt(@jakarta.annotation.Nullable final String value) {
-        this.updatedAt = value;
-    }
-    /**
-     * Sets the usage property value. The usage property
-     * @param value Value to set for the usage property.
-     */
-    public void setUsage(@jakarta.annotation.Nullable final DataUsage value) {
-        this.usage = value;
-    }
-    /**
-     * Sets the usageId property value. The usageId property
-     * @param value Value to set for the usageId property.
-     */
-    public void setUsageId(@jakarta.annotation.Nullable final String value) {
-        this.usageId = value;
     }
 }

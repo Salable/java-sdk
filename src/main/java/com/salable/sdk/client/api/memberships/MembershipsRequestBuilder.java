@@ -39,7 +39,7 @@ public class MembershipsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public MembershipsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/memberships{?expand}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/memberships{?after*,before*,expand,grantee*,granteeId*,limit*}", pathParameters);
     }
     /**
      * Instantiates a new {@link MembershipsRequestBuilder} and sets the default values.
@@ -47,7 +47,7 @@ public class MembershipsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public MembershipsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/memberships{?expand}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/memberships{?after*,before*,expand,grantee*,granteeId*,limit*}", rawUrl);
     }
     /**
      * List Memberships
@@ -124,8 +124,30 @@ public class MembershipsRequestBuilder extends BaseRequestBuilder {
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
+        @jakarta.annotation.Nullable
+        public String after;
+        @jakarta.annotation.Nullable
+        public String before;
         @jakarta.annotation.Nonnull
         public GetExpandQueryParameterType[] expand;
+        /**
+         * Returns only memberships linked to this grantee ID.
+         */
+        @jakarta.annotation.Nullable
+        public String grantee;
+        /**
+         * Deprecated: use `grantee` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
+        @jakarta.annotation.Nullable
+        public String granteeId;
+        /**
+         * The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+         */
+        @jakarta.annotation.Nullable
+        public Integer limit;
         /**
          * Extracts the query parameters into a map for the URI template parsing.
          * @return a {@link Map<String, Object>}
@@ -133,6 +155,11 @@ public class MembershipsRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nonnull
         public Map<String, Object> toQueryParameters() {
             final Map<String, Object> allQueryParams = new HashMap();
+            allQueryParams.put("after", after);
+            allQueryParams.put("before", before);
+            allQueryParams.put("grantee", grantee);
+            allQueryParams.put("granteeId", granteeId);
+            allQueryParams.put("limit", limit);
             allQueryParams.put("expand", expand);
             return allQueryParams;
         }

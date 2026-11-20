@@ -50,7 +50,7 @@ public class CartsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public CartsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,ownerId,search*,status}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,status}", pathParameters);
     }
     /**
      * Instantiates a new {@link CartsRequestBuilder} and sets the default values.
@@ -58,7 +58,7 @@ public class CartsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public CartsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,ownerId,search*,status}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,status}", rawUrl);
     }
     /**
      * Returns a list of active carts in reverse chronological order by creation date.
@@ -226,6 +226,14 @@ public class CartsRequestBuilder extends BaseRequestBuilder {
          * Filter by owner ID. Accepts a comma-separated list of owner IDs.
          */
         @jakarta.annotation.Nullable
+        public String[] owner;
+        /**
+         * Deprecated: use `owner` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
+        @jakarta.annotation.Nullable
         public String[] ownerId;
         /**
          * Search carts by ID.
@@ -250,6 +258,7 @@ public class CartsRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("search", search);
             allQueryParams.put("expand", expand);
             allQueryParams.put("status", status);
+            allQueryParams.put("owner", owner);
             allQueryParams.put("ownerId", ownerId);
             return allQueryParams;
         }

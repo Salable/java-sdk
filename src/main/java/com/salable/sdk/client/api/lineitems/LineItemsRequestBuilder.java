@@ -39,7 +39,7 @@ public class LineItemsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public LineItemsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/line-items{?after*,before*,limit*,planId*,search*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/api/line-items{?after*,before*,limit*,plan*,planId*,search*}", pathParameters);
     }
     /**
      * Instantiates a new {@link LineItemsRequestBuilder} and sets the default values.
@@ -47,7 +47,7 @@ public class LineItemsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public LineItemsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/api/line-items{?after*,before*,limit*,planId*,search*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/api/line-items{?after*,before*,limit*,plan*,planId*,search*}", rawUrl);
     }
     /**
      * List Line Items
@@ -137,6 +137,14 @@ public class LineItemsRequestBuilder extends BaseRequestBuilder {
          * Returns only line items linked to this plan ID.
          */
         @jakarta.annotation.Nullable
+        public String plan;
+        /**
+         * Deprecated: use `plan` instead.
+         * @deprecated
+         * 
+         */
+        @Deprecated
+        @jakarta.annotation.Nullable
         public String planId;
         @jakarta.annotation.Nullable
         public String search;
@@ -150,6 +158,7 @@ public class LineItemsRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("after", after);
             allQueryParams.put("before", before);
             allQueryParams.put("limit", limit);
+            allQueryParams.put("plan", plan);
             allQueryParams.put("planId", planId);
             allQueryParams.put("search", search);
             return allQueryParams;

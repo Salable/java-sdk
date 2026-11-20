@@ -13,8 +13,11 @@ public class UpdateGroupRequestSchema implements Parsable {
      */
     private java.util.List<UpdateGroupRequestSchemaGrantees> grantees;
     /**
-     * The id property
+     * Deprecated: this property is no longer required and will be removed in the next API version.
+     * @deprecated
+     * 
      */
+    @Deprecated
     private String id;
     /**
      * The name property
@@ -51,10 +54,13 @@ public class UpdateGroupRequestSchema implements Parsable {
         return this.grantees;
     }
     /**
-     * Gets the id property value. The id property
+     * Gets the id property value. Deprecated: this property is no longer required and will be removed in the next API version.
      * @return a {@link String}
+     * @deprecated
+     * 
      */
     @jakarta.annotation.Nullable
+    @Deprecated
     public String getId() {
         return this.id;
     }
@@ -84,9 +90,12 @@ public class UpdateGroupRequestSchema implements Parsable {
         this.grantees = value;
     }
     /**
-     * Sets the id property value. The id property
+     * Sets the id property value. Deprecated: this property is no longer required and will be removed in the next API version.
      * @param value Value to set for the id property.
+     * @deprecated
+     * 
      */
+    @Deprecated
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
     }

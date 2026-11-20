@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Composed type wrapper for classes {@link UpdateLineItemRequestSchemaFlatRate}, {@link UpdateLineItemRequestSchemaMetered}, {@link UpdateLineItemRequestSchemaPerSeat}
+ * Composed type wrapper for classes {@link UpdateLineItemRequestSchemaFlatRate}, {@link UpdateLineItemRequestSchemaMetered}, {@link UpdateLineItemRequestSchemaPerSeat}, {@link UpdateLineItemRequestSchemaToken}
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsable {
@@ -26,6 +26,10 @@ public class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsabl
      */
     private UpdateLineItemRequestSchemaPerSeat updateLineItemRequestSchemaPerSeat;
     /**
+     * Composed type representation for type {@link UpdateLineItemRequestSchemaToken}
+     */
+    private UpdateLineItemRequestSchemaToken updateLineItemRequestSchemaToken;
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
      * @return a {@link UpdateLineItemRequestSchema}
@@ -37,6 +41,7 @@ public class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsabl
         result.setUpdateLineItemRequestSchemaFlatRate(new UpdateLineItemRequestSchemaFlatRate());
         result.setUpdateLineItemRequestSchemaMetered(new UpdateLineItemRequestSchemaMetered());
         result.setUpdateLineItemRequestSchemaPerSeat(new UpdateLineItemRequestSchemaPerSeat());
+        result.setUpdateLineItemRequestSchemaToken(new UpdateLineItemRequestSchemaToken());
         return result;
     }
     /**
@@ -45,8 +50,8 @@ public class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        if (this.getUpdateLineItemRequestSchemaFlatRate() != null || this.getUpdateLineItemRequestSchemaMetered() != null || this.getUpdateLineItemRequestSchemaPerSeat() != null) {
-            return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getUpdateLineItemRequestSchemaFlatRate(), this.getUpdateLineItemRequestSchemaMetered(), this.getUpdateLineItemRequestSchemaPerSeat());
+        if (this.getUpdateLineItemRequestSchemaFlatRate() != null || this.getUpdateLineItemRequestSchemaMetered() != null || this.getUpdateLineItemRequestSchemaPerSeat() != null || this.getUpdateLineItemRequestSchemaToken() != null) {
+            return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getUpdateLineItemRequestSchemaFlatRate(), this.getUpdateLineItemRequestSchemaMetered(), this.getUpdateLineItemRequestSchemaPerSeat(), this.getUpdateLineItemRequestSchemaToken());
         }
         return new HashMap<String, java.util.function.Consumer<ParseNode>>();
     }
@@ -75,12 +80,20 @@ public class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsabl
         return this.updateLineItemRequestSchemaPerSeat;
     }
     /**
+     * Gets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type {@link UpdateLineItemRequestSchemaToken}
+     * @return a {@link UpdateLineItemRequestSchemaToken}
+     */
+    @jakarta.annotation.Nullable
+    public UpdateLineItemRequestSchemaToken getUpdateLineItemRequestSchemaToken() {
+        return this.updateLineItemRequestSchemaToken;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue(null, this.getUpdateLineItemRequestSchemaFlatRate(), this.getUpdateLineItemRequestSchemaMetered(), this.getUpdateLineItemRequestSchemaPerSeat());
+        writer.writeObjectValue(null, this.getUpdateLineItemRequestSchemaFlatRate(), this.getUpdateLineItemRequestSchemaMetered(), this.getUpdateLineItemRequestSchemaPerSeat(), this.getUpdateLineItemRequestSchemaToken());
     }
     /**
      * Sets the UpdateLineItemRequestSchemaFlatRate property value. Composed type representation for type {@link UpdateLineItemRequestSchemaFlatRate}
@@ -102,5 +115,12 @@ public class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsabl
      */
     public void setUpdateLineItemRequestSchemaPerSeat(@jakarta.annotation.Nullable final UpdateLineItemRequestSchemaPerSeat value) {
         this.updateLineItemRequestSchemaPerSeat = value;
+    }
+    /**
+     * Sets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type {@link UpdateLineItemRequestSchemaToken}
+     * @param value Value to set for the UpdateLineItemRequestSchemaToken property.
+     */
+    public void setUpdateLineItemRequestSchemaToken(@jakarta.annotation.Nullable final UpdateLineItemRequestSchemaToken value) {
+        this.updateLineItemRequestSchemaToken = value;
     }
 }

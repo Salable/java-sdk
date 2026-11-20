@@ -52,6 +52,10 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
      */
     private Integer maxQuantity;
     /**
+     * The meter property
+     */
+    private LineItemsDataMeter meter;
+    /**
      * The meterId property
      */
     private String meterId;
@@ -95,6 +99,22 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
      * The tiersMode property
      */
     private UntypedNode tiersMode;
+    /**
+     * The tokenExpiryDays property
+     */
+    private Integer tokenExpiryDays;
+    /**
+     * The tokenId property
+     */
+    private String tokenId;
+    /**
+     * The tokenQuantity property
+     */
+    private Integer tokenQuantity;
+    /**
+     * The tokenResetBehaviour property
+     */
+    private UntypedNode tokenResetBehaviour;
     /**
      * The unitLabel property
      */
@@ -165,7 +185,7 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(22);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(27);
         deserializerMap.put("allowChangingQuantity", (n) -> { this.setAllowChangingQuantity(n.getBooleanValue()); });
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getStringValue()); });
         deserializerMap.put("billingScheme", (n) -> { this.setBillingScheme(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
@@ -175,6 +195,7 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
         deserializerMap.put("isActive", (n) -> { this.setIsActive(n.getBooleanValue()); });
         deserializerMap.put("isUnlimited", (n) -> { this.setIsUnlimited(n.getBooleanValue()); });
         deserializerMap.put("maxQuantity", (n) -> { this.setMaxQuantity(n.getIntegerValue()); });
+        deserializerMap.put("meter", (n) -> { this.setMeter(n.getObjectValue(LineItemsDataMeter::createFromDiscriminatorValue)); });
         deserializerMap.put("meterId", (n) -> { this.setMeterId(n.getStringValue()); });
         deserializerMap.put("minQuantity", (n) -> { this.setMinQuantity(n.getIntegerValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
@@ -186,6 +207,10 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
         deserializerMap.put("slug", (n) -> { this.setSlug(n.getStringValue()); });
         deserializerMap.put("stripeProductId", (n) -> { this.setStripeProductId(n.getStringValue()); });
         deserializerMap.put("tiersMode", (n) -> { this.setTiersMode(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("tokenExpiryDays", (n) -> { this.setTokenExpiryDays(n.getIntegerValue()); });
+        deserializerMap.put("tokenId", (n) -> { this.setTokenId(n.getStringValue()); });
+        deserializerMap.put("tokenQuantity", (n) -> { this.setTokenQuantity(n.getIntegerValue()); });
+        deserializerMap.put("tokenResetBehaviour", (n) -> { this.setTokenResetBehaviour(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
         deserializerMap.put("unitLabel", (n) -> { this.setUnitLabel(n.getStringValue()); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
         return deserializerMap;
@@ -229,6 +254,14 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Integer getMaxQuantity() {
         return this.maxQuantity;
+    }
+    /**
+     * Gets the meter property value. The meter property
+     * @return a {@link LineItemsDataMeter}
+     */
+    @jakarta.annotation.Nullable
+    public LineItemsDataMeter getMeter() {
+        return this.meter;
     }
     /**
      * Gets the meterId property value. The meterId property
@@ -319,6 +352,38 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
         return this.tiersMode;
     }
     /**
+     * Gets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getTokenExpiryDays() {
+        return this.tokenExpiryDays;
+    }
+    /**
+     * Gets the tokenId property value. The tokenId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getTokenId() {
+        return this.tokenId;
+    }
+    /**
+     * Gets the tokenQuantity property value. The tokenQuantity property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getTokenQuantity() {
+        return this.tokenQuantity;
+    }
+    /**
+     * Gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getTokenResetBehaviour() {
+        return this.tokenResetBehaviour;
+    }
+    /**
      * Gets the unitLabel property value. The unitLabel property
      * @return a {@link String}
      */
@@ -349,6 +414,7 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("isActive", this.getIsActive());
         writer.writeBooleanValue("isUnlimited", this.getIsUnlimited());
         writer.writeIntegerValue("maxQuantity", this.getMaxQuantity());
+        writer.writeObjectValue("meter", this.getMeter());
         writer.writeStringValue("meterId", this.getMeterId());
         writer.writeIntegerValue("minQuantity", this.getMinQuantity());
         writer.writeStringValue("name", this.getName());
@@ -360,6 +426,10 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("slug", this.getSlug());
         writer.writeStringValue("stripeProductId", this.getStripeProductId());
         writer.writeObjectValue("tiersMode", this.getTiersMode());
+        writer.writeIntegerValue("tokenExpiryDays", this.getTokenExpiryDays());
+        writer.writeStringValue("tokenId", this.getTokenId());
+        writer.writeIntegerValue("tokenQuantity", this.getTokenQuantity());
+        writer.writeObjectValue("tokenResetBehaviour", this.getTokenResetBehaviour());
         writer.writeStringValue("unitLabel", this.getUnitLabel());
         writer.writeStringValue("updatedAt", this.getUpdatedAt());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -433,6 +503,13 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
      */
     public void setMaxQuantity(@jakarta.annotation.Nullable final Integer value) {
         this.maxQuantity = value;
+    }
+    /**
+     * Sets the meter property value. The meter property
+     * @param value Value to set for the meter property.
+     */
+    public void setMeter(@jakarta.annotation.Nullable final LineItemsDataMeter value) {
+        this.meter = value;
     }
     /**
      * Sets the meterId property value. The meterId property
@@ -510,6 +587,34 @@ public class PlanLineItemsData implements AdditionalDataHolder, Parsable {
      */
     public void setTiersMode(@jakarta.annotation.Nullable final UntypedNode value) {
         this.tiersMode = value;
+    }
+    /**
+     * Sets the tokenExpiryDays property value. The tokenExpiryDays property
+     * @param value Value to set for the tokenExpiryDays property.
+     */
+    public void setTokenExpiryDays(@jakarta.annotation.Nullable final Integer value) {
+        this.tokenExpiryDays = value;
+    }
+    /**
+     * Sets the tokenId property value. The tokenId property
+     * @param value Value to set for the tokenId property.
+     */
+    public void setTokenId(@jakarta.annotation.Nullable final String value) {
+        this.tokenId = value;
+    }
+    /**
+     * Sets the tokenQuantity property value. The tokenQuantity property
+     * @param value Value to set for the tokenQuantity property.
+     */
+    public void setTokenQuantity(@jakarta.annotation.Nullable final Integer value) {
+        this.tokenQuantity = value;
+    }
+    /**
+     * Sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+     * @param value Value to set for the tokenResetBehaviour property.
+     */
+    public void setTokenResetBehaviour(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.tokenResetBehaviour = value;
     }
     /**
      * Sets the unitLabel property value. The unitLabel property

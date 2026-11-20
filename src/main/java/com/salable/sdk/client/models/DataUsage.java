@@ -42,7 +42,7 @@ public class DataUsage implements AdditionalDataHolder, Parsable {
     /**
      * The records property
      */
-    private RecordsList records;
+    private ApiSubscriptionPlansIdGetDataSubscriptionPlanLin records;
     /**
      * The stripeSubscriptionItemId property
      */
@@ -96,7 +96,7 @@ public class DataUsage implements AdditionalDataHolder, Parsable {
         deserializerMap.put("meterSlug", (n) -> { this.setMeterSlug(n.getStringValue()); });
         deserializerMap.put("organisation", (n) -> { this.setOrganisation(n.getStringValue()); });
         deserializerMap.put("ownerId", (n) -> { this.setOwnerId(n.getStringValue()); });
-        deserializerMap.put("records", (n) -> { this.setRecords(n.getObjectValue(RecordsList::createFromDiscriminatorValue)); });
+        deserializerMap.put("records", (n) -> { this.setRecords(n.getObjectValue(ApiSubscriptionPlansIdGetDataSubscriptionPlanLin::createFromDiscriminatorValue)); });
         deserializerMap.put("stripeSubscriptionItemId", (n) -> { this.setStripeSubscriptionItemId(n.getObjectValue(DataUsageStripeSubscriptionItemId::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
         return deserializerMap;
@@ -143,10 +143,10 @@ public class DataUsage implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the records property value. The records property
-     * @return a {@link RecordsList}
+     * @return a {@link ApiSubscriptionPlansIdGetDataSubscriptionPlanLin}
      */
     @jakarta.annotation.Nullable
-    public RecordsList getRecords() {
+    public ApiSubscriptionPlansIdGetDataSubscriptionPlanLin getRecords() {
         return this.records;
     }
     /**
@@ -235,7 +235,7 @@ public class DataUsage implements AdditionalDataHolder, Parsable {
      * Sets the records property value. The records property
      * @param value Value to set for the records property.
      */
-    public void setRecords(@jakarta.annotation.Nullable final RecordsList value) {
+    public void setRecords(@jakarta.annotation.Nullable final ApiSubscriptionPlansIdGetDataSubscriptionPlanLin value) {
         this.records = value;
     }
     /**

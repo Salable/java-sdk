@@ -44,7 +44,6 @@ public class GranteesRequestBuilder extends BaseRequestBuilder {
     /**
      * Add, remove, or replace grantees in a grantee group.
      * @param body The request body
-     * @throws ErrorResponseBody When receiving a 400 status code
      * @throws ErrorResponseBody When receiving a 401 status code
      * @throws ErrorResponseBody When receiving a 403 status code
      * @throws ErrorResponseBody When receiving a 404 status code
@@ -59,7 +58,6 @@ public class GranteesRequestBuilder extends BaseRequestBuilder {
      * Add, remove, or replace grantees in a grantee group.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @throws ErrorResponseBody When receiving a 400 status code
      * @throws ErrorResponseBody When receiving a 401 status code
      * @throws ErrorResponseBody When receiving a 403 status code
      * @throws ErrorResponseBody When receiving a 404 status code
@@ -71,7 +69,6 @@ public class GranteesRequestBuilder extends BaseRequestBuilder {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = toPostRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
-        errorMapping.put("400", ErrorResponseBody::createFromDiscriminatorValue);
         errorMapping.put("401", ErrorResponseBody::createFromDiscriminatorValue);
         errorMapping.put("403", ErrorResponseBody::createFromDiscriminatorValue);
         errorMapping.put("404", ErrorResponseBody::createFromDiscriminatorValue);

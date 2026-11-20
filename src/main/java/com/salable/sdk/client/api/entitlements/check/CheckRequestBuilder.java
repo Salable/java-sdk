@@ -37,7 +37,7 @@ public class CheckRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/api/entitlements/check?granteeId={granteeId}{&owner*}", rawUrl);
     }
     /**
-     * Unlock features in your product by checking what the grantee has access to.
+     * Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
      * @return a {@link CheckEntitlementsSchema}
      * @throws ErrorResponseBody When receiving a 400 status code
      * @throws ErrorResponseBody When receiving a 401 status code
@@ -52,7 +52,7 @@ public class CheckRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Unlock features in your product by checking what the grantee has access to.
+     * Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CheckEntitlementsSchema}
      * @throws ErrorResponseBody When receiving a 400 status code
@@ -77,7 +77,7 @@ public class CheckRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, CheckEntitlementsSchema::createFromDiscriminatorValue);
     }
     /**
-     * Unlock features in your product by checking what the grantee has access to.
+     * Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -85,7 +85,7 @@ public class CheckRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Unlock features in your product by checking what the grantee has access to.
+     * Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -107,12 +107,15 @@ public class CheckRequestBuilder extends BaseRequestBuilder {
         return new CheckRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Unlock features in your product by checking what the grantee has access to.
+     * Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
         @jakarta.annotation.Nullable
         public String granteeId;
+        /**
+         * Owner value to scope the entitlement check to.
+         */
         @jakarta.annotation.Nullable
         public String owner;
         /**

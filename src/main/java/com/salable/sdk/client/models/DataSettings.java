@@ -54,11 +54,15 @@ public class DataSettings implements Parsable {
     /**
      * The productId property
      */
-    private DataSettingsProductId productId;
+    private String productId;
     /**
      * The successUrl property
      */
     private DataSettingsSuccessUrl successUrl;
+    /**
+     * The trialCardBehaviour property
+     */
+    private DataSettingsTrialCardBehaviour trialCardBehaviour;
     /**
      * The updatedAt property
      */
@@ -135,7 +139,7 @@ public class DataSettings implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(13);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
         deserializerMap.put("allowPromoCodes", (n) -> { this.setAllowPromoCodes(n.getBooleanValue()); });
         deserializerMap.put("automaticTax", (n) -> { this.setAutomaticTax(n.getBooleanValue()); });
         deserializerMap.put("cancelUrl", (n) -> { this.setCancelUrl(n.getObjectValue(DataSettingsCancelUrl::createFromDiscriminatorValue)); });
@@ -146,8 +150,9 @@ public class DataSettings implements Parsable {
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("organisation", (n) -> { this.setOrganisation(n.getStringValue()); });
         deserializerMap.put("pastDueEntitlements", (n) -> { this.setPastDueEntitlements(n.getBooleanValue()); });
-        deserializerMap.put("productId", (n) -> { this.setProductId(n.getObjectValue(DataSettingsProductId::createFromDiscriminatorValue)); });
+        deserializerMap.put("productId", (n) -> { this.setProductId(n.getStringValue()); });
         deserializerMap.put("successUrl", (n) -> { this.setSuccessUrl(n.getObjectValue(DataSettingsSuccessUrl::createFromDiscriminatorValue)); });
+        deserializerMap.put("trialCardBehaviour", (n) -> { this.setTrialCardBehaviour(n.getObjectValue(DataSettingsTrialCardBehaviour::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
         return deserializerMap;
     }
@@ -177,10 +182,10 @@ public class DataSettings implements Parsable {
     }
     /**
      * Gets the productId property value. The productId property
-     * @return a {@link DataSettingsProductId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public DataSettingsProductId getProductId() {
+    public String getProductId() {
         return this.productId;
     }
     /**
@@ -190,6 +195,14 @@ public class DataSettings implements Parsable {
     @jakarta.annotation.Nullable
     public DataSettingsSuccessUrl getSuccessUrl() {
         return this.successUrl;
+    }
+    /**
+     * Gets the trialCardBehaviour property value. The trialCardBehaviour property
+     * @return a {@link DataSettingsTrialCardBehaviour}
+     */
+    @jakarta.annotation.Nullable
+    public DataSettingsTrialCardBehaviour getTrialCardBehaviour() {
+        return this.trialCardBehaviour;
     }
     /**
      * Gets the updatedAt property value. The updatedAt property
@@ -215,8 +228,9 @@ public class DataSettings implements Parsable {
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("organisation", this.getOrganisation());
         writer.writeBooleanValue("pastDueEntitlements", this.getPastDueEntitlements());
-        writer.writeObjectValue("productId", this.getProductId());
+        writer.writeStringValue("productId", this.getProductId());
         writer.writeObjectValue("successUrl", this.getSuccessUrl());
+        writer.writeObjectValue("trialCardBehaviour", this.getTrialCardBehaviour());
         writer.writeStringValue("updatedAt", this.getUpdatedAt());
     }
     /**
@@ -293,7 +307,7 @@ public class DataSettings implements Parsable {
      * Sets the productId property value. The productId property
      * @param value Value to set for the productId property.
      */
-    public void setProductId(@jakarta.annotation.Nullable final DataSettingsProductId value) {
+    public void setProductId(@jakarta.annotation.Nullable final String value) {
         this.productId = value;
     }
     /**
@@ -302,6 +316,13 @@ public class DataSettings implements Parsable {
      */
     public void setSuccessUrl(@jakarta.annotation.Nullable final DataSettingsSuccessUrl value) {
         this.successUrl = value;
+    }
+    /**
+     * Sets the trialCardBehaviour property value. The trialCardBehaviour property
+     * @param value Value to set for the trialCardBehaviour property.
+     */
+    public void setTrialCardBehaviour(@jakarta.annotation.Nullable final DataSettingsTrialCardBehaviour value) {
+        this.trialCardBehaviour = value;
     }
     /**
      * Sets the updatedAt property value. The updatedAt property
@@ -394,89 +415,6 @@ public class DataSettings implements Parsable {
         }
     }
     /**
-     * Composed type wrapper for classes {@link DataSettingsProductIdMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class DataSettingsProductId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link DataSettingsProductIdMember1}
-         */
-        private DataSettingsProductIdMember1 dataSettingsProductIdMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link DataSettingsProductId}
-         */
-        @jakarta.annotation.Nonnull
-        public static DataSettingsProductId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final DataSettingsProductId result = new DataSettingsProductId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setDataSettingsProductIdMember1(new DataSettingsProductIdMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the DataSettings_productIdMember1 property value. Composed type representation for type {@link DataSettingsProductIdMember1}
-         * @return a {@link DataSettingsProductIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public DataSettingsProductIdMember1 getDataSettingsProductIdMember1() {
-            return this.dataSettingsProductIdMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getDataSettingsProductIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getDataSettingsProductIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getDataSettingsProductIdMember1());
-            }
-        }
-        /**
-         * Sets the DataSettings_productIdMember1 property value. Composed type representation for type {@link DataSettingsProductIdMember1}
-         * @param value Value to set for the DataSettings_productIdMember1 property.
-         */
-        public void setDataSettingsProductIdMember1(@jakarta.annotation.Nullable final DataSettingsProductIdMember1 value) {
-            this.dataSettingsProductIdMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
      * Composed type wrapper for classes {@link DataSettingsSuccessUrlMember1}, {@link String}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
@@ -550,6 +488,63 @@ public class DataSettings implements Parsable {
          */
         public void setDataSettingsSuccessUrlMember1(@jakarta.annotation.Nullable final DataSettingsSuccessUrlMember1 value) {
             this.dataSettingsSuccessUrlMember1 = value;
+        }
+        /**
+         * Sets the string property value. Composed type representation for type {@link String}
+         * @param value Value to set for the string property.
+         */
+        public void setString(@jakarta.annotation.Nullable final String value) {
+            this.string = value;
+        }
+    }
+    /**
+     * Composed type wrapper for classes {@link String}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class DataSettingsTrialCardBehaviour implements ComposedTypeWrapper, Parsable {
+        /**
+         * Composed type representation for type {@link String}
+         */
+        private String string;
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link DataSettingsTrialCardBehaviour}
+         */
+        @jakarta.annotation.Nonnull
+        public static DataSettingsTrialCardBehaviour createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final DataSettingsTrialCardBehaviour result = new DataSettingsTrialCardBehaviour();
+            if (parseNode.getStringValue() != null) {
+                result.setString(parseNode.getStringValue());
+            }
+            return result;
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the string property value. Composed type representation for type {@link String}
+         * @return a {@link String}
+         */
+        @jakarta.annotation.Nullable
+        public String getString() {
+            return this.string;
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            if (this.getString() != null) {
+                writer.writeStringValue(null, this.getString());
+            }
         }
         /**
          * Sets the string property value. Composed type representation for type {@link String}

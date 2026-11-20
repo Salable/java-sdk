@@ -26,7 +26,7 @@ public class ApiSubscriptionPlansIdGetDataPlan implements AdditionalDataHolder, 
     /**
      * The entitlements property
      */
-    private GetSubscriptionPlanDetailSchemaDataPlanEntitleme entitlements;
+    private ApiSubscriptionPlansIdGetDataPlanEntitlementsLis entitlements;
     /**
      * The id property
      */
@@ -105,10 +105,10 @@ public class ApiSubscriptionPlansIdGetDataPlan implements AdditionalDataHolder, 
     }
     /**
      * Gets the entitlements property value. The entitlements property
-     * @return a {@link GetSubscriptionPlanDetailSchemaDataPlanEntitleme}
+     * @return a {@link ApiSubscriptionPlansIdGetDataPlanEntitlementsLis}
      */
     @jakarta.annotation.Nullable
-    public GetSubscriptionPlanDetailSchemaDataPlanEntitleme getEntitlements() {
+    public ApiSubscriptionPlansIdGetDataPlanEntitlementsLis getEntitlements() {
         return this.entitlements;
     }
     /**
@@ -120,7 +120,7 @@ public class ApiSubscriptionPlansIdGetDataPlan implements AdditionalDataHolder, 
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getObjectValue(ApiSubscriptionPlansIdGetDataPlanArchivedAt::createFromDiscriminatorValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getStringValue()); });
-        deserializerMap.put("entitlements", (n) -> { this.setEntitlements(n.getObjectValue(GetSubscriptionPlanDetailSchemaDataPlanEntitleme::createFromDiscriminatorValue)); });
+        deserializerMap.put("entitlements", (n) -> { this.setEntitlements(n.getObjectValue(ApiSubscriptionPlansIdGetDataPlanEntitlementsLis::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isActive", (n) -> { this.setIsActive(n.getBooleanValue()); });
         deserializerMap.put("isPerpetual", (n) -> { this.setIsPerpetual(n.getBooleanValue()); });
@@ -249,7 +249,7 @@ public class ApiSubscriptionPlansIdGetDataPlan implements AdditionalDataHolder, 
      * Sets the entitlements property value. The entitlements property
      * @param value Value to set for the entitlements property.
      */
-    public void setEntitlements(@jakarta.annotation.Nullable final GetSubscriptionPlanDetailSchemaDataPlanEntitleme value) {
+    public void setEntitlements(@jakarta.annotation.Nullable final ApiSubscriptionPlansIdGetDataPlanEntitlementsLis value) {
         this.entitlements = value;
     }
     /**
