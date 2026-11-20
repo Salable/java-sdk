@@ -1,3 +1,10 @@
+# [1.0.0-beta.2](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2026-11-20)
+
+
+### Bug Fixes
+
+* sign the Maven Central publish with the GPG passphrase ([bc919a4](https://github.com/Salable/java-sdk/commit/bc919a47b34bc03eebe169c4dc76cd05ec1b5739))
+
 # 1.0.0-beta.1 (2026-11-20)
 
 
