@@ -28,7 +28,7 @@ Releases are published to Maven Central. Depend on the beta version:
 <dependency>
   <groupId>com.salable</groupId>
   <artifactId>salable-sdk</artifactId>
-  <version>1.0.0-beta.1</version>
+  <version>1.0.0-beta.2</version>
 </dependency>
 ```
 

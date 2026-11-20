@@ -18,6 +18,7 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.java-version }}
+          check-latest: true
           cache: maven
 
       - name: Check formatting and test
