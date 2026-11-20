@@ -47,7 +47,7 @@ semantic-release creates the GitHub tag and changelog, then runs `./mvnw deploy 
 
 Before the first release:
 
-1. Verify the `com.salable` namespace at [central.sonatype.com](https://central.sonatype.com).
+1. Verify the `app.salable` namespace at [central.sonatype.com](https://central.sonatype.com).
 2. Generate a user token and store it as the `CENTRAL_USERNAME` and `CENTRAL_PASSWORD` secrets.
 3. Store an ASCII-armored GPG private key as `GPG_PRIVATE_KEY` and its passphrase as `MAVEN_GPG_PASSPHRASE`.
 4. Install the `java-sdk-release` GitHub App on `Salable/java-sdk` with **Contents**, **Issues**, and **Pull requests** set to read and write. Set the `CLIENT_ID` variable to the app's Client ID and `PRIVATE_KEY` to its private key. The app tags the release. It does not publish to Central.

@@ -26,13 +26,13 @@ Releases are published to Maven Central. Depend on the beta version:
 
 ```xml
 <dependency>
-  <groupId>com.salable</groupId>
+  <groupId>app.salable</groupId>
   <artifactId>salable-sdk</artifactId>
-  <version>1.0.0-beta.2</version>
+  <version>1.0.0-beta.3</version>
 </dependency>
 ```
 
-That version opts in to the first beta. Later betas use `1.0.0-beta.2` and so on. A dependency on `1.0.0` stays on the stable line and will not install this beta. See [CONTRIBUTING.md](CONTRIBUTING.md).
+That version is this beta. Later betas use `1.0.0-beta.4` and so on. A dependency on `1.0.0` stays on the stable line and will not install this beta. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Initialisation
 
