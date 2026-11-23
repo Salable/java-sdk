@@ -1,3 +1,10 @@
+# [1.0.0-beta.4](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-11-23)
+
+
+### Bug Fixes
+
+* regenerate the client when a release is dispatched ([7b03b81](https://github.com/Salable/java-sdk/commit/7b03b81f5e433e1b6063782a7292ed8c5e9f7467))
+
 # [1.0.0-beta.3](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-11-20)
 
 
