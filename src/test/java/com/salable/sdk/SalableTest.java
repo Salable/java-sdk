@@ -3,6 +3,7 @@ package com.salable.sdk;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -13,6 +14,8 @@ import com.salable.sdk.client.models.CreateProductResponseSchema;
 import com.salable.sdk.client.models.ErrorResponseBody;
 import com.salable.sdk.client.models.GetProductListSchema;
 import java.time.Duration;
+import java.util.List;
+import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Protocol;
 import okhttp3.Request;
@@ -71,8 +74,106 @@ class SalableTest {
   @Test
   void customHttpClientReplacesDefaultStack() {
     OkHttpClient custom = new OkHttpClient.Builder().callTimeout(Duration.ofSeconds(5)).build();
+    List<Interceptor> interceptors = custom.interceptors();
     Salable salable = Salable.builder("key").httpClient(custom).build();
-    assertSame(custom, salable.httpClient());
+
+    assertSame(interceptors, custom.interceptors());
+    assertNotSame(custom, salable.httpClient());
+    assertEquals(Duration.ofSeconds(5).toMillis(), salable.httpClient().callTimeoutMillis());
+    assertTrue(
+        salable.httpClient().interceptors().stream()
+            .anyMatch(VersionInterceptor.class::isInstance));
+  }
+
+  @Test
+  void rejectsEmptyApiVersion() {
+    IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class, () -> Salable.builder("key").version("  ").build());
+    assertTrue(exception.getMessage().contains("api version is empty"));
+  }
+
+  @Test
+  void defaultClientSendsPinnedVersion() throws Exception {
+    try (MockWebServer server = new MockWebServer()) {
+      server.enqueue(jsonResponse("{\"data\":[],\"hasMore\":false}"));
+      server.start();
+      Salable salable = Salable.builder("secret-key").baseUrl(server.url("/").toString()).build();
+
+      salable.api.products().get();
+
+      RecordedRequest request = server.takeRequest();
+      assertEquals(Salable.PINNED_API_VERSION, salable.apiVersion);
+      assertEquals(Salable.PINNED_API_VERSION, request.getHeader("version"));
+      assertEquals("Bearer secret-key", request.getHeader("Authorization"));
+    }
+  }
+
+  @Test
+  void versionSendsChosenString() throws Exception {
+    try (MockWebServer server = new MockWebServer()) {
+      server.enqueue(jsonResponse("{\"data\":[],\"hasMore\":false}"));
+      server.start();
+      Salable salable =
+          Salable.builder("secret-key").version("v2").baseUrl(server.url("/").toString()).build();
+
+      salable.api.products().get();
+
+      RecordedRequest request = server.takeRequest();
+      assertEquals("v2", salable.apiVersion);
+      assertEquals("v2", request.getHeader("version"));
+      assertEquals("Bearer secret-key", request.getHeader("Authorization"));
+    }
+  }
+
+  @Test
+  void twoClientsSendTheirOwnVersions() throws Exception {
+    try (MockWebServer firstServer = new MockWebServer();
+        MockWebServer secondServer = new MockWebServer()) {
+      firstServer.enqueue(jsonResponse("{\"data\":[],\"hasMore\":false}"));
+      secondServer.enqueue(jsonResponse("{\"data\":[],\"hasMore\":false}"));
+      firstServer.start();
+      secondServer.start();
+      Salable first = Salable.builder("first-key").baseUrl(firstServer.url("/").toString()).build();
+      Salable second =
+          Salable.builder("second-key")
+              .version("v2")
+              .baseUrl(secondServer.url("/").toString())
+              .build();
+
+      first.api.products().get();
+      second.api.products().get();
+
+      RecordedRequest firstRequest = firstServer.takeRequest();
+      RecordedRequest secondRequest = secondServer.takeRequest();
+      assertEquals("v1", firstRequest.getHeader("version"));
+      assertEquals("Bearer first-key", firstRequest.getHeader("Authorization"));
+      assertEquals("v2", secondRequest.getHeader("version"));
+      assertEquals("Bearer second-key", secondRequest.getHeader("Authorization"));
+    }
+  }
+
+  @Test
+  void customHttpClientSendsVersionHeader() throws Exception {
+    try (MockWebServer server = new MockWebServer()) {
+      server.enqueue(jsonResponse("{\"data\":[],\"hasMore\":false}"));
+      server.start();
+      OkHttpClient custom = new OkHttpClient();
+      List<Interceptor> interceptors = custom.interceptors();
+      Salable salable =
+          Salable.builder("secret-key")
+              .version("v2")
+              .baseUrl(server.url("/").toString())
+              .httpClient(custom)
+              .build();
+
+      salable.api.products().get();
+
+      RecordedRequest request = server.takeRequest();
+      assertSame(interceptors, custom.interceptors());
+      assertEquals("v2", request.getHeader("version"));
+      assertEquals("Bearer secret-key", request.getHeader("Authorization"));
+    }
   }
 
   @Test
@@ -223,6 +324,10 @@ class SalableTest {
     for (int status : new int[] {200, 201, 400, 404}) {
       assertFalse(Salable.shouldRetry(0, 0, null, response(status)), "status " + status);
     }
+  }
+
+  private static MockResponse jsonResponse(String body) {
+    return new MockResponse().setHeader("Content-Type", "application/json").setBody(body);
   }
 
   private static okhttp3.Response response(int status) {
