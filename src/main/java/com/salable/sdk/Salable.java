@@ -24,8 +24,12 @@ import okhttp3.Response;
  * The default client calls {@code https://salable.app}, times out after 30 seconds, retries 429,
  * 503, and 504, and sends a {@code salable-java/<version>} User-Agent.
  *
+ * <p>Every request sends the API version on the {@code version} header. The default is {@code v1}.
+ * Pass {@link Builder#version} to send another version string.
+ *
  * <p>A client passed to {@link Builder#httpClient} replaces the default timeout, retries, and
- * User-Agent. Set those on that client if you still want them.
+ * User-Agent. Set those on that client if you still want them. It still sends the version header,
+ * and that client is not modified.
  */
 public final class Salable {
   /** Production Salable API origin. */
@@ -34,10 +38,16 @@ public final class Salable {
   /** Applied when the caller does not pass a custom HTTP client. */
   public static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(30);
 
+  /** API version sent when the caller does not choose one. Moving this pin is a new release. */
+  public static final String PINNED_API_VERSION = "v1";
+
   private static final String PRODUCT_NAME = "salable-java";
 
   /** Root request builder for the Salable REST API. */
   public final ApiRequestBuilder api;
+
+  /** Version string sent on the {@code version} header. */
+  public final String apiVersion;
 
   private final OkHttpClient httpClient;
 
@@ -59,11 +69,12 @@ public final class Salable {
           "salable: pass either an HTTP client or a handler, not both");
     }
 
+    this.apiVersion = resolveApiVersion(builder.version);
     String origin = validateBaseUrl(builder.baseUrl == null ? DEFAULT_BASE_URL : builder.baseUrl);
     this.httpClient =
         builder.httpClient != null
-            ? builder.httpClient
-            : defaultHttpClient(builder.clientCustomizer);
+            ? clientSendingVersion(builder.httpClient, this.apiVersion)
+            : defaultHttpClient(builder.clientCustomizer, this.apiVersion);
 
     ApiKeyAuthentication authentication =
         new ApiKeyAuthentication(builder.apiKey, allowedHosts(origin));
@@ -115,8 +126,19 @@ public final class Salable {
     return status == 429 || status == 503 || status == 504;
   }
 
+  private static String resolveApiVersion(@Nullable String version) {
+    if (version == null) {
+      return PINNED_API_VERSION;
+    }
+    String chosen = version.trim();
+    if (chosen.isEmpty()) {
+      throw new IllegalArgumentException("salable: api version is empty");
+    }
+    return chosen;
+  }
+
   private static OkHttpClient defaultHttpClient(
-      @Nullable Consumer<OkHttpClient.Builder> customizer) {
+      @Nullable Consumer<OkHttpClient.Builder> customizer, String version) {
     UserAgentHandlerOption userAgent = new UserAgentHandlerOption();
     userAgent.setProductName(PRODUCT_NAME);
     userAgent.setProductVersion(version());
@@ -131,7 +153,14 @@ public final class Salable {
     if (customizer != null) {
       customizer.accept(client);
     }
+    // After the retry interceptor, so each attempt sends the header again.
+    client.addInterceptor(new VersionInterceptor(version));
     return client.build();
+  }
+
+  /** Returns a client that sends {@code version} without changing {@code client}. */
+  private static OkHttpClient clientSendingVersion(OkHttpClient client, String version) {
+    return client.newBuilder().addInterceptor(new VersionInterceptor(version)).build();
   }
 
   private static String validateBaseUrl(String baseUrl) {
@@ -170,6 +199,7 @@ public final class Salable {
   public static final class Builder {
     private final String apiKey;
     private String baseUrl;
+    private String version;
     private OkHttpClient httpClient;
     private Consumer<OkHttpClient.Builder> clientCustomizer;
 
@@ -184,10 +214,21 @@ public final class Salable {
     }
 
     /**
+     * Version string sent on the {@code version} header. The default is {@code v1}.
+     *
+     * @param version any non-empty version the server supports
+     */
+    public Builder version(String version) {
+      this.version = version;
+      return this;
+    }
+
+    /**
      * Uses the provided client for every request.
      *
      * <p>A custom client replaces the default timeout, retry handler, and User-Agent. Set those on
-     * the client you pass in when you need them.
+     * the client you pass in when you need them. The version header is still sent, and this client
+     * is not modified.
      */
     public Builder httpClient(OkHttpClient httpClient) {
       if (httpClient == null) {
