@@ -1,3 +1,10 @@
+# [1.0.0-beta.5](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2026-12-11)
+
+
+### Features
+
+* send the API version on every request ([bda5e0d](https://github.com/Salable/java-sdk/commit/bda5e0d25ba877ebe03292a766a80f1cc70f2dfb))
+
 # [1.0.0-beta.4](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-11-23)
 
 
