@@ -1,3 +1,10 @@
+# [1.0.0-beta.6](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* refresh the pinned OpenAPI description ([f6e395e](https://github.com/Salable/java-sdk/commit/f6e395e210de1c096a2b330ba11180b688f3a1ba))
+
 # [1.0.0-beta.5](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2026-12-11)
 
 
