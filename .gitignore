@@ -1,3 +1,7 @@
+# Generated during release from the live OpenAPI document.
+openapi.yaml
+src/main/java/com/salable/sdk/client/
+
 # Kiota local logs and downloaded CLI
 .kiota.log
 **/.kiota.log
