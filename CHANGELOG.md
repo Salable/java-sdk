@@ -1,3 +1,10 @@
+# [1.0.0-beta.7](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.6...v1.0.0-beta.7) (2026-12-15)
+
+
+### Bug Fixes
+
+* keep the Kiota version property when merging main ([031e5ca](https://github.com/Salable/java-sdk/commit/031e5ca961b269b0a5cca9e3516a5f8ae0005446))
+
 # [1.0.0-beta.6](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2026-12-14)
 
 
