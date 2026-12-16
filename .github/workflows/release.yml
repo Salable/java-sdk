@@ -2,7 +2,7 @@ name: Release SDK
 
 on:
   push:
-    branches: [main]
+    branches: [main, beta]
   workflow_dispatch:
 
 jobs:
@@ -10,46 +10,87 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
       contents: write
       issues: write
-      packages: write
+    env:
+      CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+      CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+      MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
     steps:
-      - uses: microsoft/setup-kiota@v0.5.0
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - uses: microsoft/setup-kiota@v0.6.1
+        with:
+          version: 'v1.35.0'
+
+      - name: Fetch and prepare the OpenAPI spec
+        run: |
+          curl -fsSL --fail \
+            https://salable.app/openapi.yaml \
+            -o openapi.yaml
+          SOURCE=openapi.yaml ruby scripts/prepare-openapi.rb
+
+      - name: Generate SDK with Kiota
+        run: ./scripts/generate.sh
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          check-latest: true
+          cache: maven
+
+      - name: Test on Java 17
+        run: ./mvnw -B spotless:check test
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          check-latest: true
+          cache: maven
+
+      - name: Test on Java 21
+        run: ./mvnw -B spotless:check test
 
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ vars.APP_ID }}
+          client-id: ${{ vars.CLIENT_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
 
       - uses: actions/checkout@v6
         with:
+          clean: false
           fetch-depth: 0
           token: ${{ steps.generate_token.outputs.token }}
 
-      - uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
       - uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: "24"
+          cache: npm
 
       - name: Install semantic-release
-        run: npm install -g semantic-release @semantic-release/changelog @semantic-release/git @semantic-release/github
+        run: npm ci
 
-      - name: Fetch OpenAPI spec
-        run: |
-          curl -L --fail \
-            https://salable.app/openapi.yaml \
-            -o openapi.yaml
-
-      - name: Generate SDK with Kiota
-        run: |
-          kiota generate --openapi ./openapi.yaml -o ./src/main/java/com/salable/sdk/client --language java --class-name Salable --clean-output --namespace-name com.salable.sdk.client
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          check-latest: true
+          cache: maven
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
 
       - name: Commit for semantic release
         if: github.event_name == 'workflow_dispatch'
@@ -59,13 +100,6 @@ jobs:
           git commit --allow-empty -m "fix: openapi spec updated"
 
       - name: Release
-        id: release
-        run: semantic-release
-        env:
-          GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
-
-      - name: Publish to GitHub Packages
-        if: steps.release.outputs.new_release_published == 'true'
-        run: mvn --batch-mode deploy -DskipTests
+        run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}

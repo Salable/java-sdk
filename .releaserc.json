@@ -9,6 +9,13 @@
       }
     ],
     [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "./mvnw -B versions:set -DnewVersion=${nextRelease.version} -DgenerateBackupPoms=false",
+        "publishCmd": "./mvnw -B deploy -P central -DskipTests"
+      }
+    ],
+    [
       "@semantic-release/git",
       {
         "assets": ["CHANGELOG.md", "pom.xml"],
@@ -22,11 +29,13 @@
     "main",
     {
       "name": "beta",
-      "prerelease": true
+      "prerelease": "beta",
+      "channel": "beta"
     },
     {
       "name": "alpha",
-      "prerelease": true
+      "prerelease": "alpha",
+      "channel": "alpha"
     }
   ]
 }

@@ -1,0 +1,25 @@
+package com.salable.sdk.client.models;
+
+import com.microsoft.kiota.serialization.ValuedEnum;
+import java.util.Objects;
+
+@jakarta.annotation.Generated("com.microsoft.kiota")
+public enum SavePlanRequestSchemaLineItemsTiersMode implements ValuedEnum {
+    Graduated("graduated"),
+    Volume("volume");
+    public final String value;
+    SavePlanRequestSchemaLineItemsTiersMode(final String value) {
+        this.value = value;
+    }
+    @jakarta.annotation.Nonnull
+    public String getValue() { return this.value; }
+    @jakarta.annotation.Nullable
+    public static SavePlanRequestSchemaLineItemsTiersMode forValue(@jakarta.annotation.Nonnull final String searchValue) {
+        Objects.requireNonNull(searchValue);
+        switch(searchValue) {
+            case "graduated": return Graduated;
+            case "volume": return Volume;
+            default: return null;
+        }
+    }
+}
