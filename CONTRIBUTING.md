@@ -39,7 +39,7 @@ Use conventional commits. `feat` and `fix` drive minor and patch releases. A bre
 
 Publish the preview from the `beta` branch. semantic-release tags that branch as `v1.0.0-beta.1`, `v1.0.0-beta.2`, and so on, marks the GitHub Release as a prerelease, and publishes the signed jar to Maven Central. Maven will not select those versions for a dependency on `1.0.0`.
 
-Merge `beta` into `main` only after the OpenAPI names have settled. A push to `main` tags the stable `v1.0.0` line, which is the compatibility promise. Until that merge, do not push these commits to `main`.
+`v1.0.0` is published from `main`. A push to `main` tags the next stable version. The `beta` branch remains the prerelease line.
 
 ## Maven Central
 
