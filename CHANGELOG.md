@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/Salable/java-sdk/compare/v1.0.0...v1.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* regenerate the client from the current OpenAPI spec ([#6](https://github.com/Salable/java-sdk/issues/6)) ([c7fbfdb](https://github.com/Salable/java-sdk/commit/c7fbfdb2e1dc35338ca2f90365a754e5538274b0))
+
 # 1.0.0 (2026-12-16)
 
 
