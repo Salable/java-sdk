@@ -1,3 +1,21 @@
+# 1.0.0 (2026-12-16)
+
+
+### Bug Fixes
+
+* keep the Kiota version property when merging main ([031e5ca](https://github.com/Salable/java-sdk/commit/031e5ca961b269b0a5cca9e3516a5f8ae0005446))
+* publish the SDK under the app.salable namespace ([3b6d6ef](https://github.com/Salable/java-sdk/commit/3b6d6ef25fcad528133f19412b2980ac5404ff62))
+* refresh the pinned OpenAPI description ([f6e395e](https://github.com/Salable/java-sdk/commit/f6e395e210de1c096a2b330ba11180b688f3a1ba))
+* regenerate the client when a release is dispatched ([7b03b81](https://github.com/Salable/java-sdk/commit/7b03b81f5e433e1b6063782a7292ed8c5e9f7467))
+* sign the Maven Central publish with the GPG passphrase ([bc919a4](https://github.com/Salable/java-sdk/commit/bc919a47b34bc03eebe169c4dc76cd05ec1b5739))
+
+
+### Features
+
+* add the official Java client for the Salable API ([e05c0fd](https://github.com/Salable/java-sdk/commit/e05c0fd5def11da42cbee59f14e21302812e80f0))
+* refresh the pinned OpenAPI description ([60eeb9d](https://github.com/Salable/java-sdk/commit/60eeb9d6a09e5e9ca2b8bd5e245cfc65e4289f16))
+* send the API version on every request ([bda5e0d](https://github.com/Salable/java-sdk/commit/bda5e0d25ba877ebe03292a766a80f1cc70f2dfb))
+
 # [1.0.0-beta.7](https://github.com/Salable/java-sdk/compare/v1.0.0-beta.6...v1.0.0-beta.7) (2026-12-15)
 
 
