@@ -1,3 +1,10 @@
+## [1.0.2](https://github.com/Salable/java-sdk/compare/v1.0.1...v1.0.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* openapi spec updated ([d2edc30](https://github.com/Salable/java-sdk/commit/d2edc30189189e49be98bdf00278c4c633f3f556))
+
 ## [1.0.1](https://github.com/Salable/java-sdk/compare/v1.0.0...v1.0.1) (2026-12-16)
 
 
