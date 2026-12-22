@@ -36,7 +36,7 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <kiota.version>1.10.4</kiota.version>
+    <kiota.version>1.11.1</kiota.version>
   </properties>
 
   <dependencies>
@@ -137,6 +137,11 @@
               <include>src/main/java/com/salable/sdk/*.java</include>
               <include>src/test/java/**/*.java</include>
             </includes>
+            <!-- Written by scripts/generate.sh from versions.json. -->
+            <excludes>
+              <exclude>src/main/java/com/salable/sdk/Salable.java</exclude>
+              <exclude>src/main/java/com/salable/sdk/SalableV*.java</exclude>
+            </excludes>
             <googleJavaFormat>
               <version>1.25.2</version>
               <style>GOOGLE</style>
