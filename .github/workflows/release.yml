@@ -26,7 +26,7 @@ jobs:
       - name: Fetch the published specs
         run: ./scripts/fetch-specs.sh pinned-specs
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: specs
           path: pinned-specs/
@@ -76,7 +76,7 @@ jobs:
           cache: npm
 
       # semantic-release deploys to Maven Central with this JDK and these credentials.
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -92,7 +92,7 @@ jobs:
         run: npm ci
 
       - name: Download the specs fetched for this release
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: specs
           path: pinned-specs
