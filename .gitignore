@@ -1,6 +1,9 @@
-# Generated during release from the live OpenAPI document.
+# Written by scripts/generate.sh from versions.json. Never committed.
+specs/
 openapi.yaml
 src/main/java/com/salable/sdk/client/
+src/main/java/com/salable/sdk/Salable.java
+src/main/java/com/salable/sdk/SalableV[0-9]*.java
 
 # Kiota local logs and downloaded CLI
 .kiota.log
@@ -22,3 +25,4 @@ node_modules/
 .vscode/
 *.iml
 .DS_Store
+pinned-specs/

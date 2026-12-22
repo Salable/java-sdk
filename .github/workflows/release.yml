@@ -1,64 +1,59 @@
 name: Release SDK
 
+# The same shape in every Salable SDK: generate from the published specs, test, then
+# let semantic-release cut the version. Only the toolchain and the registry differ.
 on:
   push:
     branches: [main, beta]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  # One download per run. The test matrix and the release job both generate from
+  # these files, so the client that is published is the client that was tested.
+  specs:
+    name: Fetch specs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Fetch the published specs
+        run: ./scripts/fetch-specs.sh pinned-specs
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: specs
+          path: pinned-specs/
+          if-no-files-found: error
+
+  # Every supported language version, exactly as on a pull request. Most releases are
+  # triggered by the API pipeline and never pass through a pull request.
+  test:
+    name: Test
+    needs: specs
+    uses: ./.github/workflows/pr.yml
+    with:
+      specs-artifact: specs
+
   release:
     name: Release
+    needs: [specs, test]
     runs-on: ubuntu-latest
     permissions:
       contents: write
       issues: write
+      pull-requests: write
     env:
       CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
       CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
       MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
     steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-
-      - uses: microsoft/setup-kiota@v0.6.1
-        with:
-          version: 'v1.35.0'
-
-      - name: Fetch and prepare the OpenAPI spec
-        run: |
-          curl -fsSL --fail \
-            https://salable.app/openapi.yaml \
-            -o openapi.yaml
-          SOURCE=openapi.yaml ruby scripts/prepare-openapi.rb
-
-      - name: Generate SDK with Kiota
-        run: ./scripts/generate.sh
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-          check-latest: true
-          cache: maven
-
-      - name: Test on Java 17
-        run: ./mvnw -B spotless:check test
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
-          check-latest: true
-          cache: maven
-
-      - name: Test on Java 21
-        run: ./mvnw -B spotless:check test
-
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@v3
@@ -68,19 +63,20 @@ jobs:
 
       - uses: actions/checkout@v6
         with:
-          clean: false
           fetch-depth: 0
           token: ${{ steps.generate_token.outputs.token }}
+
+      - uses: microsoft/setup-kiota@v0.6.1
+        with:
+          version: "v1.40.0"
 
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
           cache: npm
 
-      - name: Install semantic-release
-        run: npm ci
-
-      - uses: actions/setup-java@v4
+      # semantic-release deploys to Maven Central with this JDK and these credentials.
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -92,6 +88,32 @@ jobs:
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
 
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download the specs fetched for this release
+        uses: actions/download-artifact@v8
+        with:
+          name: specs
+          path: pinned-specs
+
+      - name: Pin the specs
+        run: |
+          for spec in pinned-specs/*.yaml; do
+            version="$(basename "$spec" .yaml)"
+            echo "SALABLE_SPEC_V${version#v}=$PWD/$spec" >> "$GITHUB_ENV"
+            echo "$version: $(shasum -a 256 "$spec" | cut -d' ' -f1)"
+          done
+
+      - name: Generate SDK with Kiota
+        run: ./scripts/generate.sh
+
+      - name: Lint
+        run: ./mvnw -B spotless:check
+
+      - name: Test
+        run: ./mvnw -B test
+
       - name: Commit for semantic release
         if: github.event_name == 'workflow_dispatch'
         run: |
@@ -100,6 +122,7 @@ jobs:
           git commit --allow-empty -m "fix: openapi spec updated"
 
       - name: Release
+        id: release
         run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
