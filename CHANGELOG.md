@@ -1,3 +1,10 @@
+## [1.0.5](https://github.com/Salable/java-sdk/compare/v1.0.4...v1.0.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* remove prepare script and fix api versioning ([#7](https://github.com/Salable/java-sdk/issues/7)) ([d27a968](https://github.com/Salable/java-sdk/commit/d27a9681769c1530b0b6d53ecedc36937b9ed80c))
+
 ## [1.0.4](https://github.com/Salable/java-sdk/compare/v1.0.3...v1.0.4) (2026-12-21)
 
 
